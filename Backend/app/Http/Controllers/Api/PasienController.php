@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Pasien;
+use Illuminate\Http\Request;
+
+class PasienController extends Controller
+{
+    /**
+     * GET /api/pasien  — list semua pasien (admin / petugas)
+     */
+    public function index(Request $request)
+    {
+        $query = Pasien::query();
+
+        if ($request->filled('kategori')) {
+            $query->where('kategori_pasien', $request->kategori);
+        }
+
+        $pasien = $query->orderBy('nama_pasien')->paginate(15);
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $pasien,
+        ], 200);
+    }
+
+    /**
+     * GET /api/pasien/search?q=kode_atau_nik  — publik (keluarga pasien)
+     */
+    public function search(Request $request)
+    {
+        $q = $request->query('q', '');
+
+        if (strlen($q) < 3) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Query minimal 3 karakter.',
+            ], 422);
+        }
+
+        $pasien = Pasien::where('kode_pasien', $q)
+            ->orWhere('nik_dummy', $q)
+            ->with(['monitorings' => fn($m) => $m->latest()->limit(1)])
+            ->first();
+
+        if (! $pasien) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pasien tidak ditemukan.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $pasien,
+        ], 200);
+    }
+
+    /**
+     * GET /api/pasien/{id}
+     */
+    public function show(Pasien $pasien)
+    {
+        $pasien->load(['monitorings.petugas']);
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $pasien,
+        ], 200);
+    }
+
+    /**
+     * POST /api/pasien
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama_pasien'       => 'required|string|max:100',
+            'nik_dummy'         => 'required|string|size:16|unique:pasiens,nik_dummy',
+            'tanggal_lahir'     => 'required|date',
+            'jenis_kelamin'     => 'required|in:L,P',
+            'alamat'            => 'required|string',
+            'nomor_hp_keluarga' => 'required|string|max:20',
+            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,pasca_rawat,lainnya',
+        ]);
+
+        // Generate kode_pasien otomatis: PAS-YYYY-XXX
+        $year  = date('Y');
+        $count = Pasien::whereYear('created_at', $year)->count() + 1;
+        $validated['kode_pasien'] = 'PAS-' . $year . '-' . str_pad($count, 3, '0', STR_PAD_LEFT);
+
+        $pasien = Pasien::create($validated);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Pasien berhasil ditambahkan.',
+            'data'    => $pasien,
+        ], 201);
+    }
+
+    /**
+     * PUT /api/pasien/{id}
+     */
+    public function update(Request $request, Pasien $pasien)
+    {
+        $validated = $request->validate([
+            'nama_pasien'       => 'sometimes|string|max:100',
+            'nik_dummy'         => 'sometimes|string|size:16|unique:pasiens,nik_dummy,' . $pasien->id,
+            'tanggal_lahir'     => 'sometimes|date',
+            'jenis_kelamin'     => 'sometimes|in:L,P',
+            'alamat'            => 'sometimes|string',
+            'nomor_hp_keluarga' => 'sometimes|string|max:20',
+            'kategori_pasien'   => 'sometimes|in:lansia,hipertensi,diabetes,pasca_rawat,lainnya',
+        ]);
+
+        $pasien->update($validated);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Data pasien diperbarui.',
+            'data'    => $pasien,
+        ], 200);
+    }
+
+    /**
+     * GET /api/pasien/{kode_pasien}/monitoring
+     */
+    public function monitoringByKodePasien($kode_pasien)
+    {
+        $pasien = Pasien::where('kode_pasien', $kode_pasien)->first();
+
+        if (! $pasien) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pasien tidak ditemukan.',
+            ], 404);
+        }
+
+        $monitoring = $pasien->monitorings()
+            ->with('petugas')
+            ->orderBy('tanggal_monitoring', 'desc')
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => [
+                'pasien'     => $pasien,
+                'monitoring' => $monitoring,
+            ],
+        ], 200);
+    }
+
+    /**
+     * DELETE /api/pasien/{id}
+     */
+    public function destroy(Pasien $pasien)
+    {
+        $pasien->delete();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Pasien dihapus.',
+        ], 200);
+    }
+}
