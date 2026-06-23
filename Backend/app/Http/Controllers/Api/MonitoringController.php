@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Monitoring;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 
 class MonitoringController extends Controller
@@ -13,7 +15,7 @@ class MonitoringController extends Controller
      */
     public function index(Request $request)
     {
-        $limit = $request->query('limit', 10);
+        $limit = min((int) $request->query('limit', 10), 100);
         $monitoring = Monitoring::with(['pasien', 'petugas'])
             ->orderBy('tanggal_monitoring', 'desc')
             ->orderBy('id', 'desc')
@@ -48,6 +50,11 @@ class MonitoringController extends Controller
         $validated['rekomendasi'] = $validated['rekomendasi'] ?? '';
 
         $monitoring = Monitoring::create($validated);
+
+        ActivityLog::log('created', 'Monitoring', $monitoring->id, 'Monitoring pasien #' . $validated['pasien_id'] . ' ditambahkan', null, $validated);
+
+        // Notify admin petugas
+        Notification::send($validated['petugas_id'], 'monitoring_baru', 'Monitoring baru telah dicatat untuk pasien #' . $validated['pasien_id']);
 
         return response()->json([
             'status' => 'success',
@@ -102,7 +109,10 @@ class MonitoringController extends Controller
             'status' => 'sometimes|required|in:stabil,perlu_kontrol,perlu_rujukan',
         ]);
 
+        $old = $monitoring->toArray();
         $monitoring->update($validated);
+
+        ActivityLog::log('updated', 'Monitoring', $monitoring->id, 'Monitoring #' . $monitoring->id . ' diperbarui', $old, $validated);
 
         return response()->json([
             'status' => 'success',
@@ -125,7 +135,10 @@ class MonitoringController extends Controller
             ], 404);
         }
 
+        $old = $monitoring->toArray();
         $monitoring->delete();
+
+        ActivityLog::log('deleted', 'Monitoring', $old['id'], 'Monitoring #' . $old['id'] . ' dihapus', $old, null);
 
         return response()->json([
             'status' => 'success',
@@ -145,7 +158,7 @@ class MonitoringController extends Controller
             ], 400);
         }
 
-        $limit = $request->query('limit', 10);
+        $limit = min((int) $request->query('limit', 10), 100);
         $monitoring = Monitoring::with(['pasien', 'petugas'])
             ->where('status', $status)
             ->orderBy('tanggal_monitoring', 'desc')

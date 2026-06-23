@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Jadwal;
 use Illuminate\Http\Request;
 
@@ -41,6 +42,8 @@ class JadwalController extends Controller
         ]);
 
         $schedule = Jadwal::create($validated);
+
+        ActivityLog::log('created', 'Jadwal', $schedule->id, 'Jadwal kunjungan pasien #' . $validated['pasien_id'] . ' dibuat', null, $validated);
 
         return response()->json([
             'status' => 'success',
@@ -87,7 +90,10 @@ class JadwalController extends Controller
             'catatan' => 'nullable|string',
         ]);
 
+        $old = $schedule->toArray();
         $schedule->update($validated);
+
+        ActivityLog::log('updated', 'Jadwal', $schedule->id, 'Jadwal kunjungan #' . $schedule->id . ' diperbarui', $old, $validated);
 
         return response()->json([
             'status' => 'success',
@@ -107,7 +113,10 @@ class JadwalController extends Controller
             ], 404);
         }
 
+        $old = $schedule->toArray();
         $schedule->delete();
+
+        ActivityLog::log('deleted', 'Jadwal', $old['id'], 'Jadwal kunjungan #' . $old['id'] . ' dihapus', $old, null);
 
         return response()->json([
             'status' => 'success',

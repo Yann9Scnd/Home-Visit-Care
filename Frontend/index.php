@@ -3,6 +3,15 @@ require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/services/api.php';
 
 $pageTitle = 'Beranda';
+
+// Fetch live stats from API
+$publicStats = apiGet('/public/stats', [], false);
+$statsData = $publicStats['body']['data'] ?? [];
+$totalPasien    = number_format($statsData['total_pasien'] ?? 0);
+$monitoringBln  = number_format($statsData['monitoring_bulan_ini'] ?? 0);
+$persenStabil   = $statsData['persentase_stabil'] ?? 0;
+$perluKontrol   = number_format($statsData['pasien_perlu_kontrol'] ?? 0);
+
 require_once __DIR__ . '/components/layouts/head.php';
 ?>
 
@@ -13,6 +22,10 @@ require_once __DIR__ . '/components/layouts/head.php';
   <!-- Hero Section -->
   <section class="relative overflow-hidden bg-surface-container-low min-h-[600px] flex items-center">
     <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 overflow-hidden">
+        <img id="bg-img-1" src="<?php echo BASE_URL; ?>/assets/image/image-welcome/image.jpg" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100" alt="Home Care">
+        <img id="bg-img-2" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0" alt="Home Care">
+      </div>
       <div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-surface-container-low/80 to-transparent z-10"></div>
       <div class="absolute inset-0 bg-primary-container/5"></div>
     </div>
@@ -38,15 +51,15 @@ require_once __DIR__ . '/components/layouts/head.php';
   </section>
 
   <!-- Statistik Section -->
-  <section class="py-12 -mt-12 relative z-30 px-margin-desktop">
+  <section class="py-12 relative z-30 px-margin-desktop">
     <div class="max-w-container-max mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <?php
         $stats = [
-          ['icon' => 'group',             'bg' => 'bg-primary-fixed',     'iconColor' => 'text-primary',     'label' => 'Jumlah Pasien Binaan',  'value' => '1,284'],
-          ['icon' => 'calendar_today',    'bg' => 'bg-secondary-fixed',   'iconColor' => 'text-secondary',   'label' => 'Monitoring Bulan Ini',  'value' => '452'],
-          ['icon' => 'check_circle',      'bg' => 'bg-tertiary-fixed',    'iconColor' => 'text-tertiary',    'label' => 'Pasien Stabil',         'value' => '85%'],
-          ['icon' => 'priority_high',     'bg' => 'bg-error-container',   'iconColor' => 'text-error',       'label' => 'Pasien Perlu Kontrol',  'value' => '24'],
+          ['icon' => 'group',             'bg' => 'bg-primary-fixed',     'iconColor' => 'text-primary',     'label' => 'Jumlah Pasien Binaan',  'value' => $totalPasien],
+          ['icon' => 'calendar_today',    'bg' => 'bg-secondary-fixed',   'iconColor' => 'text-secondary',   'label' => 'Monitoring Bulan Ini',  'value' => $monitoringBln],
+          ['icon' => 'check_circle',      'bg' => 'bg-tertiary-fixed',    'iconColor' => 'text-tertiary',    'label' => 'Pasien Stabil',         'value' => $persenStabil . '%'],
+          ['icon' => 'priority_high',     'bg' => 'bg-error-container',   'iconColor' => 'text-error',       'label' => 'Pasien Perlu Kontrol',  'value' => $perluKontrol],
         ];
         foreach ($stats as $s):
         ?>
@@ -145,5 +158,52 @@ require_once __DIR__ . '/components/layouts/head.php';
     </div>
   </section>
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const images = [
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy 2.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy 3.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy 4.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy 5.jpg",
+    "<?php echo BASE_URL; ?>/assets/image/image-welcome/image copy 6.jpg"
+  ];
+  
+  let currentIdx = 0;
+  const img1 = document.getElementById('bg-img-1');
+  const img2 = document.getElementById('bg-img-2');
+  
+  let activeImg = img1;
+  let inactiveImg = img2;
+  
+  function preloadImage(url, callback) {
+    const img = new Image();
+    img.src = url;
+    img.onload = callback;
+  }
+  
+  setInterval(() => {
+    currentIdx = (currentIdx + 1) % images.length;
+    const nextImageUrl = images[currentIdx];
+    
+    preloadImage(nextImageUrl, () => {
+      inactiveImg.src = nextImageUrl;
+      
+      // Fade in the inactive/next image, and fade out the active one
+      inactiveImg.classList.remove('opacity-0');
+      inactiveImg.classList.add('opacity-100');
+      activeImg.classList.remove('opacity-100');
+      activeImg.classList.add('opacity-0');
+      
+      // Swap references
+      const temp = activeImg;
+      activeImg = inactiveImg;
+      inactiveImg = temp;
+    });
+  }, 5000);
+});
+</script>
 
 <?php require_once __DIR__ . '/components/partials/footer.php'; ?>

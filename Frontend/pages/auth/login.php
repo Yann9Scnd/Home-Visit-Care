@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = apiPost('/login', ['email' => $email, 'password' => $password], false);
 
         if ($result['status'] === 200 && isset($result['body']['token'])) {
+            session_regenerate_id(true);
             saveSession($result['body']['token'], $result['body']['user']);
             $role = $result['body']['user']['role'];
             header('Location: ' . BASE_URL . '/pages/' . $role . '/dashboard.php');
@@ -88,6 +89,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       <?php endif; ?>
 
       <form method="POST" action="" class="space-y-6">
+        <?php echo csrfField(); ?>
         <div class="space-y-2">
           <label class="font-label-md text-label-md text-on-surface block" for="email">Alamat Email</label>
           <div class="relative">
@@ -101,7 +103,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
         <div class="space-y-2">
           <div class="flex justify-between items-center">
             <label class="font-label-md text-label-md text-on-surface block" for="password">Kata Sandi</label>
-            <a href="#" class="font-label-sm text-label-sm text-secondary no-underline hover:underline">Lupa Sandi?</a>
+            <a href="forgot_password.php" class="font-label-sm text-label-sm text-secondary no-underline hover:underline">Lupa Sandi?</a>
           </div>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>

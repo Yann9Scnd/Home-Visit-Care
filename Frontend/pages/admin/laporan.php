@@ -42,7 +42,11 @@ require_once __DIR__ . '/../../components/layouts/head.php';
         <input type="month" name="bulan" value="<?php echo $filterMonth; ?>"
                class="border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2"
                onchange="window.location='?bulan='+this.value">
-        <button class="flex items-center gap-2 bg-secondary text-white px-5 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all" onclick="window.print()">
+        <a href="<?php echo BASE_URL; ?>/pages/admin/export_pdf.php?type=monitoring&status=<?php echo urlencode($filterStatus); ?>" target="_blank"
+           class="flex items-center gap-2 bg-secondary text-white px-5 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all no-underline">
+          <span class="material-symbols-outlined">picture_as_pdf</span> Export PDF
+        </a>
+        <button class="flex items-center gap-2 border border-outline-variant text-on-surface-variant px-5 py-2.5 rounded-lg font-label-md hover:bg-surface-container-low transition-all" onclick="window.print()">
           <span class="material-symbols-outlined">print</span> Cetak
         </button>
       </div>
@@ -90,8 +94,8 @@ require_once __DIR__ . '/../../components/layouts/head.php';
               <?php foreach ($monitoringList as $m): ?>
               <?php $s = statusLabel($m['status'] ?? 'stabil'); ?>
               <tr class="hover:bg-surface-container-low transition-colors">
-                <td class="px-6 py-4 font-label-md text-primary"><?php echo htmlspecialchars($m['pasien'] ?? $m['pasien']['nama_pasien'] ?? '-'); ?></td>
-                <td class="px-6 py-4 text-on-surface-variant"><?php echo htmlspecialchars($m['petugas'] ?? $m['petugas']['name'] ?? '-'); ?></td>
+                <td class="px-6 py-4 font-label-md text-primary"><?php echo htmlspecialchars(is_array($m['pasien'] ?? null) ? ($m['pasien']['nama_pasien'] ?? '-') : ($m['pasien'] ?? '-')); ?></td>
+                <td class="px-6 py-4 text-on-surface-variant"><?php echo htmlspecialchars(is_array($m['petugas'] ?? null) ? ($m['petugas']['name'] ?? '-') : ($m['petugas'] ?? '-')); ?></td>
                 <td class="px-6 py-4 text-on-surface"><?php echo date('d M Y', strtotime($m['tgl'] ?? $m['tanggal_monitoring'])); ?></td>
                 <td class="px-6 py-4 font-label-md text-primary"><?php echo htmlspecialchars($m['td'] ?? $m['tekanan_darah'] ?? '-'); ?></td>
                 <td class="px-6 py-4"><?php echo ($m['suhu'] ?? $m['suhu_tubuh'] ?? '-'); ?> °C</td>

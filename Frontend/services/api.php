@@ -87,6 +87,36 @@ function apiDelete(string $endpoint): array
     return apiRequest('DELETE', $endpoint, [], true);
 }
 
+function apiUpload(string $endpoint, string $fileField, array $file, array $extraData = []): array
+{
+    $url = API_BASE_URL . $endpoint;
+    $headers = ['Accept: application/json'];
+    if (isset($_SESSION['token'])) {
+        $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    }
+
+    $postData = $extraData;
+    if ($file && isset($file['tmp_name']) && $file['tmp_name'] !== '') {
+        $postData[$fileField] = new CURLFile($file['tmp_name'], $file['type'], $file['name']);
+    }
+
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+
+    $response   = curl_exec($ch);
+    $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    $body = json_decode($response, true) ?? [];
+
+    return ['status' => $statusCode, 'body' => $body];
+}
+
 // ── Auth helpers ──────────────────────────────────────────────
 
 /**

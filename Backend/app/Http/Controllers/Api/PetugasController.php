@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -37,6 +38,8 @@ class PetugasController extends Controller
         $validated['role'] = 'petugas';
 
         $petugas = User::create($validated);
+
+        ActivityLog::log('created', 'Petugas', $petugas->id, 'Petugas ' . $petugas->name . ' ditambahkan', null, ['name' => $petugas->name, 'email' => $petugas->email]);
 
         return response()->json([
             'status' => 'success',
@@ -93,7 +96,10 @@ class PetugasController extends Controller
 
         $validated['role'] = 'petugas';
 
+        $old = $petugas->toArray();
         $petugas->update($validated);
+
+        ActivityLog::log('updated', 'Petugas', $petugas->id, 'Petugas ' . $petugas->name . ' diperbarui', $old, ['name' => $petugas->name, 'email' => $petugas->email]);
 
         return response()->json([
             'status' => 'success',
@@ -116,7 +122,10 @@ class PetugasController extends Controller
             ], 404);
         }
 
+        $old = $petugas->toArray();
         $petugas->delete();
+
+        ActivityLog::log('deleted', 'Petugas', $old['id'], 'Petugas ' . $old['name'] . ' dihapus', $old, null);
 
         return response()->json([
             'status' => 'success',

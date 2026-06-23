@@ -51,7 +51,8 @@ require_once __DIR__ . '/../../components/layouts/head.php';
             <div class="flex justify-between"><span class="text-label-sm text-outline">HP Keluarga</span><span class="font-label-sm"><?php echo htmlspecialchars($p['nomor_hp_keluarga']); ?></span></div>
           </div>
           <div class="mt-4 pt-4 border-t border-outline-variant flex gap-2">
-            <a href="monitoring.php?pasien_id=<?php echo $p['id']; ?>" class="flex-1 text-center px-3 py-2 bg-primary text-white rounded-lg text-label-sm no-underline hover:opacity-90 transition-all">Input Monitoring</a>
+            <a href="monitoring.php?pasien_id=<?php echo $p['id']; ?>" class="flex-1 text-center px-3 py-2 bg-primary text-white rounded-lg text-label-sm no-underline hover:opacity-90 transition-all">Monitoring</a>
+            <a href="dokumen.php?pasien_id=<?php echo $p['id']; ?>" class="flex-1 text-center px-3 py-2 border border-outline-variant text-primary rounded-lg text-label-sm no-underline hover:bg-surface-container-low transition-all">Dokumen</a>
           </div>
         </div>
         <?php endforeach; ?>

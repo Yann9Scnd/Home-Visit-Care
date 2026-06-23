@@ -20,6 +20,102 @@ html { scroll-behavior: smooth; }
   body { background: #fff !important; color: #000 !important; }
 }
 
+/* ── Dark Mode ──────────────────────────────────────────────── */
+html.dark { color-scheme: dark; }
+
+html.dark, html.dark body {
+  background-color: #121212;
+  color: #e1e1e1;
+}
+
+html.dark .bg-surface,
+html.dark .bg-surface-container-lowest,
+html.dark .bg-white {
+  background-color: #1e1e1e !important;
+}
+
+html.dark .bg-surface-container-low {
+  background-color: #2a2a2a !important;
+}
+
+html.dark .bg-surface-container-high {
+  background-color: #333 !important;
+}
+
+html.dark .border-outline-variant {
+  border-color: #444 !important;
+}
+
+html.dark .text-on-surface-variant {
+  color: #aaa !important;
+}
+
+html.dark .text-primary {
+  color: #6dbb8a !important;
+}
+
+html.dark .text-outline {
+  color: #888 !important;
+}
+
+html.dark .text-on-surface {
+  color: #e1e1e1 !important;
+}
+
+html.dark .bg-primary-fixed {
+  background-color: #1a3a2a !important;
+}
+
+html.dark .bg-secondary-fixed {
+  background-color: #1a3a2a !important;
+}
+
+html.dark .bg-error-container {
+  background-color: #3a1a1a !important;
+}
+
+html.dark .bg-tertiary-fixed {
+  background-color: #2a2a3a !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #2a2a2a !important;
+  color: #e1e1e1 !important;
+  border-color: #444 !important;
+}
+
+html.dark table th {
+  background-color: #2a2a2a !important;
+  color: #aaa !important;
+}
+
+html.dark table td {
+  background-color: #1e1e1e !important;
+  color: #ccc !important;
+}
+
+html.dark tr:hover td {
+  background-color: #2a2a2a !important;
+}
+
+html.dark .d-flex > aside {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+}
+
+html.dark .shadow-sm {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important;
+}
+
+html.dark .divide-outline-variant > * {
+  border-color: #333 !important;
+}
+
+html.dark ::-webkit-scrollbar-track { background: #1a1a1a; }
+html.dark ::-webkit-scrollbar-thumb { background: #555; }
+
 /* Modal scroll lock */
 body.overflow-hidden { overflow: hidden; }
 

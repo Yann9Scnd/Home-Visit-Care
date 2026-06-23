@@ -8,6 +8,7 @@ $message = '';
 $errors  = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
+    validateCsrf();
     if ($_POST['_action'] === 'store') {
         $data = [
             'nama_pasien'       => trim($_POST['nama_pasien'] ?? ''),
@@ -32,7 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
 }
 
 $page       = (int)($_GET['page'] ?? 1);
-$resPasien  = apiGet('/pasien', ['page' => $page]);
+$search     = trim($_GET['search'] ?? '');
+$params     = ['page' => $page];
+if ($search !== '') {
+    $params['search'] = $search;
+}
+$resPasien  = apiGet('/pasien', $params);
 $pasienList = $resPasien['body']['data']['data'] ?? [];
 $pagination = $resPasien['body']['data'] ?? [];
 
@@ -47,10 +53,18 @@ require_once __DIR__ . '/../../components/layouts/head.php';
     <header class="h-16 px-margin-desktop flex items-center justify-between bg-white border-b border-outline-variant sticky top-0 z-30">
       <h2 class="font-headline-md text-headline-md text-primary font-bold">Daftar Pasien Binaan</h2>
       <div class="flex items-center gap-4">
-        <div class="relative">
-          <input type="text" class="w-64 pl-10 pr-4 py-2 border border-outline rounded-lg text-label-md focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none" placeholder="Cari Pasien...">
+        <form method="GET" action="" class="relative">
+          <input type="text" name="search" value="<?php echo htmlspecialchars($search); ?>"
+                 class="w-64 pl-10 pr-4 py-2 border border-outline rounded-lg text-label-md focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none"
+                 placeholder="Cari nama, kode, atau NIK..."
+                 onkeyup="if(event.key==='Enter') this.form.submit()">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-        </div>
+          <?php if ($search !== ''): ?>
+          <a href="?page=1" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-error transition-colors">
+            <span class="material-symbols-outlined">close</span>
+          </a>
+          <?php endif; ?>
+        </form>
         <button onclick="toggleModal('patientModal')"
                 class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all shadow-sm">
           <span class="material-symbols-outlined">add</span>
@@ -123,6 +137,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
                         <span class="material-symbols-outlined">edit</span>
                       </a>
                       <form method="POST" class="inline" onsubmit="return confirm('Hapus pasien ini?')">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="_action" value="delete">
                         <input type="hidden" name="id" value="0">
                         <button type="submit" class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded-lg transition-all">
@@ -158,6 +173,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
                         <span class="material-symbols-outlined">edit</span>
                       </a>
                       <form method="POST" class="inline" onsubmit="return confirm('Hapus pasien ini?')">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="_action" value="delete">
                         <input type="hidden" name="id" value="<?php echo $pasien['id']; ?>">
                         <button type="submit" class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded-lg transition-all">
@@ -175,11 +191,12 @@ require_once __DIR__ . '/../../components/layouts/head.php';
         <div class="px-6 py-4 bg-surface-container-low flex items-center justify-between border-t border-outline-variant">
           <p class="text-label-sm text-on-surface-variant">Menampilkan <?php echo count($pasienList) ?: 3; ?> dari <?php echo $pagination['total'] ?? 128; ?> Pasien</p>
           <div class="flex gap-2">
-            <a href="?page=<?php echo max(1, $page - 1); ?>" class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_left</span></a>
+            <?php $searchParam = $search ? '&search=' . urlencode($search) : ''; ?>
+            <a href="?page=<?php echo max(1, $page - 1) . $searchParam; ?>" class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_left</span></a>
             <?php for ($i = 1; $i <= max(3, $pagination['last_page'] ?? 3); $i++): ?>
-              <a href="?page=<?php echo $i; ?>" class="p-2 rounded <?php echo $i === $page ? 'bg-primary text-white' : 'hover:bg-surface-container-high'; ?> transition-colors text-label-sm px-4"><?php echo $i; ?></a>
+              <a href="?page=<?php echo $i . $searchParam; ?>" class="p-2 rounded <?php echo $i === $page ? 'bg-primary text-white' : 'hover:bg-surface-container-high'; ?> transition-colors text-label-sm px-4"><?php echo $i; ?></a>
             <?php endfor; ?>
-            <a href="?page=<?php echo $page + 1; ?>" class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_right</span></a>
+            <a href="?page=<?php echo ($page + 1) . $searchParam; ?>" class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_right</span></a>
           </div>
         </div>
       </div>
@@ -200,6 +217,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       </button>
     </div>
     <form method="POST" action="" class="p-6 overflow-y-auto max-h-[768px]">
+      <?php echo csrfField(); ?>
       <input type="hidden" name="_action" value="store">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="space-y-4">
@@ -246,7 +264,19 @@ require_once __DIR__ . '/../../components/layouts/head.php';
           </div>
           <div>
             <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Alamat Lengkap</label>
-            <textarea name="alamat" class="w-full border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2 resize-none" placeholder="Alamat domisili saat ini" rows="4"></textarea>
+            <div class="space-y-2">
+                <select id="provinsi" class="w-full border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2" required>
+                    <option value="" disabled selected>Pilih Provinsi</option>
+                </select>
+                <select id="kota" class="w-full border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2" disabled required>
+                    <option value="" disabled selected>Pilih Kota/Kab</option>
+                </select>
+                <select id="kecamatan" class="w-full border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2" disabled required>
+                    <option value="" disabled selected>Pilih Kecamatan</option>
+                </select>
+                <input type="text" id="jalan" class="w-full border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none px-4 py-2" placeholder="Nama Jalan, RT/RW, No. Rumah" required>
+            </div>
+            <input type="hidden" name="alamat" id="alamat_lengkap">
           </div>
         </div>
       </div>
@@ -271,4 +301,82 @@ function toggleModal(id) {
         document.body.style.overflow = 'auto';
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    const provSelect = document.getElementById('provinsi');
+    if (!provSelect) return;
+    
+    const kotaSelect = document.getElementById('kota');
+    const kecSelect = document.getElementById('kecamatan');
+    const jalanInput = document.getElementById('jalan');
+    const alamatHidden = document.getElementById('alamat_lengkap');
+
+    // Fetch Provinsi
+    fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+        .then(res => res.json())
+        .then(data => {
+            data.forEach(prov => {
+                let option = document.createElement('option');
+                option.value = prov.id;
+                option.text = prov.name;
+                option.dataset.name = prov.name;
+                provSelect.add(option);
+            });
+        });
+
+    provSelect.addEventListener('change', function() {
+        kotaSelect.innerHTML = '<option value="" disabled selected>Pilih Kota/Kab</option>';
+        kecSelect.innerHTML = '<option value="" disabled selected>Pilih Kecamatan</option>';
+        kotaSelect.disabled = false;
+        kecSelect.disabled = true;
+        updateAlamat();
+
+        fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${this.value}.json`)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(kota => {
+                    let option = document.createElement('option');
+                    option.value = kota.id;
+                    option.text = kota.name;
+                    option.dataset.name = kota.name;
+                    kotaSelect.add(option);
+                });
+            });
+    });
+
+    kotaSelect.addEventListener('change', function() {
+        kecSelect.innerHTML = '<option value="" disabled selected>Pilih Kecamatan</option>';
+        kecSelect.disabled = false;
+        updateAlamat();
+
+        fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/districts/${this.value}.json`)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(kec => {
+                    let option = document.createElement('option');
+                    option.value = kec.id;
+                    option.text = kec.name;
+                    option.dataset.name = kec.name;
+                    kecSelect.add(option);
+                });
+            });
+    });
+
+    kecSelect.addEventListener('change', updateAlamat);
+    jalanInput.addEventListener('input', updateAlamat);
+
+    function updateAlamat() {
+        const provName = provSelect.options[provSelect.selectedIndex]?.dataset?.name || '';
+        const kotaName = kotaSelect.options[kotaSelect.selectedIndex]?.dataset?.name || '';
+        const kecName = kecSelect.options[kecSelect.selectedIndex]?.dataset?.name || '';
+        const jalan = jalanInput.value.trim();
+
+        let fullAlamat = jalan;
+        if (kecName) fullAlamat += `, Kec. ${kecName}`;
+        if (kotaName) fullAlamat += `, ${kotaName}`;
+        if (provName) fullAlamat += `, Provinsi ${provName}`;
+
+        alamatHidden.value = fullAlamat;
+    }
+});
 </script>

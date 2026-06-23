@@ -8,6 +8,7 @@ $message = '';
 $errors  = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    validateCsrf();
     $data = [
         'pasien_id'          => (int)($_POST['pasien_id'] ?? 0),
         'petugas_id'         => (int)($_POST['petugas_id'] ?? 0),
@@ -80,6 +81,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       <?php endif; ?>
 
       <form method="POST" action="" class="grid grid-cols-12 gap-gutter" id="monitoring-form">
+        <?php echo csrfField(); ?>
         <!-- Column 1: Patient & Staff Info -->
         <div class="col-span-12 lg:col-span-4 space-y-gutter">
           <div class="bg-white rounded-xl p-6 shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant">

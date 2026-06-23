@@ -4,15 +4,19 @@ require_once __DIR__ . '/../../services/api.php';
 
 requireLogin('admin');
 
-$resPasien  = apiGet('/pasien');
-$resKontrol = apiGet('/monitoring/status/perlu_kontrol');
-$resRujukan = apiGet('/monitoring/status/perlu_rujukan');
-$resMon     = apiGet('/monitoring');
+$resDashboard = apiGet('/dashboard');
+$dashData     = $resDashboard['body']['data'] ?? [];
+$resMon       = apiGet('/monitoring');
 
-$totalPasien    = $resPasien['body']['data']['total'] ?? 1284;
-$perluKontrol   = count($resKontrol['body']['data']['data'] ?? []) ?: 18;
-$perluRujukan   = count($resRujukan['body']['data']['data'] ?? []) ?: 5;
-$monitoringHari = 42;
+$totalPasien    = $dashData['total_pasien'] ?? 1284;
+$perluKontrol   = $dashData['pasien_perlu_kontrol'] ?? 18;
+$perluRujukan   = $dashData['pasien_perlu_rujukan'] ?? 5;
+$monitoringHari = $dashData['monitoring_hari_ini'] ?? 42;
+$monitoringBulan = $dashData['monitoring_bulan_ini'] ?? 0;
+$pasienStabil   = $dashData['pasien_stabil'] ?? 0;
+$topPetugas     = $dashData['top_petugas'] ?? [];
+$kategoriDist   = $dashData['kategori_distribution'] ?? [];
+$monthlyData    = $dashData['monthly_data'] ?? [];
 $recentList     = $resMon['body']['data']['data'] ?? [];
 
 $pageTitle = 'Dashboard';
@@ -49,10 +53,10 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <?php
         $stats = [
-          ['icon' => 'groups',             'bg' => 'bg-primary-fixed',     'color' => 'text-primary',     'badge' => '+12%',  'badgeClass' => 'text-secondary', 'label' => 'Total Pasien',        'value' => number_format($totalPasien)],
-          ['icon' => 'monitor_heart',      'bg' => 'bg-secondary-fixed',   'color' => 'text-secondary',   'badge' => 'Live',  'badgeClass' => 'text-secondary', 'label' => 'Monitoring Hari Ini', 'value' => $monitoringHari],
-          ['icon' => 'assignment_late',    'bg' => 'bg-tertiary-fixed',    'color' => 'text-tertiary',    'badge' => 'Urgent','badgeClass' => 'text-error',     'label' => 'Perlu Kontrol',       'value' => $perluKontrol],
-          ['icon' => 'medical_information','bg' => 'bg-error-container',   'color' => 'text-error',       'badge' => 'Action','badgeClass' => 'text-on-surface-variant', 'label' => 'Perlu Rujukan',       'value' => str_pad($perluRujukan, 2, '0', STR_PAD_LEFT)],
+          ['icon' => 'groups',             'bg' => 'bg-primary-fixed',     'color' => 'text-primary',     'badge' => 'Total',  'badgeClass' => 'text-secondary', 'label' => 'Total Pasien',          'value' => number_format($totalPasien)],
+          ['icon' => 'monitor_heart',      'bg' => 'bg-secondary-fixed',   'color' => 'text-secondary',   'badge' => 'Live',   'badgeClass' => 'text-secondary', 'label' => 'Monitoring Hari Ini',   'value' => $monitoringHari],
+          ['icon' => 'calendar_month',     'bg' => 'bg-tertiary-fixed',    'color' => 'text-tertiary',    'badge' => 'Bulan',  'badgeClass' => 'text-on-surface-variant', 'label' => 'Monitoring Bulan Ini', 'value' => $monitoringBulan],
+          ['icon' => 'assignment_late',    'bg' => 'bg-error-container',   'color' => 'text-error',       'badge' => 'Kontrol','badgeClass' => 'text-error',     'label' => 'Perlu Kontrol',        'value' => $perluKontrol],
         ];
         foreach ($stats as $s):
         ?>
@@ -87,17 +91,58 @@ require_once __DIR__ . '/../../components/layouts/head.php';
           <div class="mt-4 space-y-2">
             <div class="flex items-center justify-between">
               <span class="flex items-center gap-2 font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-primary"></span> Stabil</span>
-              <span class="font-label-md text-primary">75%</span>
+              <span class="font-label-md text-primary"><?php echo $pasienStabil; ?></span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="flex items-center gap-2 font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-secondary"></span> Kontrol Rutin</span>
-              <span class="font-label-md text-primary">20%</span>
+              <span class="flex items-center gap-2 font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-secondary"></span> Perlu Kontrol</span>
+              <span class="font-label-md text-primary"><?php echo $perluKontrol; ?></span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="flex items-center gap-2 font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-error"></span> Kritis</span>
-              <span class="font-label-md text-primary">5%</span>
+              <span class="flex items-center gap-2 font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-error"></span> Perlu Rujukan</span>
+              <span class="font-label-md text-primary"><?php echo $perluRujukan; ?></span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Top Petugas & Kategori -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+          <h4 class="font-headline-md text-[20px] text-primary mb-6">Top Petugas Bulan Ini</h4>
+          <?php if (empty($topPetugas)): ?>
+            <p class="text-on-surface-variant">Belum ada data.</p>
+          <?php else: ?>
+            <div class="space-y-4">
+              <?php $rank = 1; ?>
+              <?php foreach ($topPetugas as $p): ?>
+                <div class="flex items-center gap-3">
+                  <span class="w-6 text-center font-bold text-label-md <?php echo $rank <= 3 ? 'text-secondary' : 'text-on-surface-variant'; ?>">#<?php echo $rank++; ?></span>
+                  <div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">
+                    <?php echo strtoupper(substr($p['name'], 0, 2)); ?>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-label-md text-primary"><?php echo htmlspecialchars($p['name']); ?></p>
+                    <p class="text-label-sm text-on-surface-variant"><?php echo $p['monitoring_count']; ?> monitoring</p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+        <div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+          <h4 class="font-headline-md text-[20px] text-primary mb-6">Distribusi Kategori Pasien</h4>
+          <?php if (empty($kategoriDist)): ?>
+            <p class="text-on-surface-variant">Belum ada data.</p>
+          <?php else: ?>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <?php foreach ($kategoriDist as $k): ?>
+                <div class="p-4 rounded-lg bg-surface-container-low text-center">
+                  <p class="font-headline-md text-headline-md text-primary font-bold"><?php echo $k['total']; ?></p>
+                  <p class="text-label-sm text-on-surface-variant mt-1"><?php echo htmlspecialchars(ucfirst($k['kategori_pasien'])); ?></p>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -190,13 +235,22 @@ require_once __DIR__ . '/../../components/layouts/head.php';
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+// Build monthly labels & data from PHP
+var monthLabels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Des'];
+var monthData = new Array(12).fill(0);
+<?php foreach ($monthlyData as $md): ?>
+  var parts = '<?php echo $md['bulan']; ?>'.split('-');
+  var idx = parseInt(parts[1]) - 1;
+  monthData[idx] = <?php echo $md['total']; ?>;
+<?php endforeach; ?>
+
 new Chart(document.getElementById('monthlyChart'), {
     type: 'line',
     data: {
-        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Des'],
+        labels: monthLabels,
         datasets: [{
             label: 'Jumlah Kunjungan',
-            data: [120,150,140,190,210,250,230,270,260,290,310,280],
+            data: monthData,
             borderColor: '#006d3d',
             backgroundColor: 'rgba(0,109,61,.1)',
             fill: true, tension: .4, pointRadius: 4, pointBackgroundColor: '#006d3d'
@@ -208,8 +262,8 @@ new Chart(document.getElementById('monthlyChart'), {
 new Chart(document.getElementById('statusChart'), {
     type: 'doughnut',
     data: {
-        labels: ['Stabil','Kontrol','Kritis'],
-        datasets: [{ data:[75,20,5], backgroundColor:['#001229','#006d3d','#ba1a1a'], borderWidth:0, hoverOffset:10 }]
+        labels: ['Stabil','Perlu Kontrol','Perlu Rujukan'],
+        datasets: [{ data:[<?php echo $pasienStabil; ?>,<?php echo $perluKontrol; ?>,<?php echo $perluRujukan; ?>], backgroundColor:['#001229','#006d3d','#ba1a1a'], borderWidth:0, hoverOffset:10 }]
     },
     options: { responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } }
 });

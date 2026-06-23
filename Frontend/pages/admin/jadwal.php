@@ -9,6 +9,7 @@ $errors  = [];
 $filterStatus = $_GET['status'] ?? 'terjadwal';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
+    validateCsrf();
     if ($_POST['_action'] === 'store') {
         $data = [
             'pasien_id'          => (int)($_POST['pasien_id'] ?? 0),
@@ -117,6 +118,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
             <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm"><?php echo ucfirst($j['status_jadwal'] ?? 'terjadwal'); ?></span>
             <?php if (($j['status_jadwal'] ?? 'terjadwal') === 'terjadwal'): ?>
             <form method="POST" class="inline">
+              <?php echo csrfField(); ?>
               <input type="hidden" name="_action" value="update_status">
               <input type="hidden" name="id" value="<?php echo $j['id']; ?>">
               <input type="hidden" name="status" value="selesai">
@@ -144,6 +146,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       </button>
     </div>
     <form method="POST" action="" class="p-6 space-y-5">
+      <?php echo csrfField(); ?>
       <input type="hidden" name="_action" value="store">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>

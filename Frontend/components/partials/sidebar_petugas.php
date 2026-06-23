@@ -12,6 +12,7 @@
       ['href' => '/pages/petugas/monitoring.php',  'icon' => 'monitor_heart',  'label' => 'Input Monitoring',   'page' => 'monitoring'],
       ['href' => '/pages/petugas/riwayat.php',     'icon' => 'history',        'label' => 'Monitoring History', 'page' => 'riwayat'],
       ['href' => '/pages/petugas/jadwal.php',      'icon' => 'calendar_today', 'label' => 'Visit Schedule',     'page' => 'jadwal'],
+      ['href' => '/pages/petugas/notifikasi.php',  'icon' => 'notifications',  'label' => 'Notifikasi',          'page' => 'notifikasi'],
       ['href' => '/pages/petugas/profile.php',     'icon' => 'person',         'label' => 'Profile',            'page' => 'profile'],
     ];
     foreach ($menuItems as $item):
@@ -26,7 +27,12 @@
       </a>
     <?php endforeach; ?>
   </nav>
-  <div class="mt-auto border-t border-outline-variant pt-4">
+  <div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
+    <button onclick="toggleDarkMode()"
+            class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 font-label-md text-label-md transition-all w-full cursor-pointer bg-transparent border-none text-left theme-toggle">
+      <span class="material-symbols-outlined theme-toggle-icon">dark_mode</span>
+      <span class="theme-toggle-label">Dark Mode</span>
+    </button>
     <a href="<?php echo BASE_URL; ?>/pages/auth/logout.php"
        class="flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 font-label-md text-label-md transition-all">
       <span class="material-symbols-outlined">logout</span>

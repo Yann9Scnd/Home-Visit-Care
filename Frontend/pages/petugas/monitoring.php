@@ -12,6 +12,7 @@ $errors   = [];
 $preselectedPasien = (int)($_GET['pasien_id'] ?? 0);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    validateCsrf();
     $data = [
         'pasien_id'          => (int)($_POST['pasien_id'] ?? 0),
         'petugas_id'         => $userId,
@@ -62,6 +63,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       <?php endif; ?>
 
       <form method="POST" action="" class="max-w-2xl mx-auto space-y-6">
+        <?php echo csrfField(); ?>
         <div class="bg-white rounded-xl p-6 border border-outline-variant">
           <h3 class="font-label-sm text-outline uppercase tracking-wider mb-5">Data Monitoring</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -8,6 +8,7 @@ $message = '';
 $errors  = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    validateCsrf();
     if (isset($_POST['_action']) && $_POST['_action'] === 'store') {
         $data = [
             'name'     => trim($_POST['name'] ?? ''),
@@ -85,6 +86,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
             <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm"><?php echo ucfirst($pt['role'] ?? 'petugas'); ?></span>
           </div>
           <form method="POST" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity" onsubmit="return confirm('Hapus petugas <?php echo htmlspecialchars($pt['name']); ?>?')">
+            <?php echo csrfField(); ?>
             <input type="hidden" name="_action" value="delete">
             <input type="hidden" name="id" value="<?php echo $pt['id']; ?>">
             <button type="submit" class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded-lg transition-all">
@@ -111,6 +113,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       </button>
     </div>
     <form method="POST" action="" class="p-6 space-y-5">
+      <?php echo csrfField(); ?>
       <input type="hidden" name="_action" value="store">
       <div>
         <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Nama Lengkap <span class="text-error">*</span></label>

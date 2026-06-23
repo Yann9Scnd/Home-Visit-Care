@@ -1,12 +1,41 @@
 <!DOCTYPE html>
-<html class="light" lang="id">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' : ''; ?><?php echo APP_NAME; ?></title>
+    <meta name="description" content="Sistem monitoring pasien binaan dan kunjungan home care. Bantu petugas kesehatan memantau kondisi pasien secara terstruktur.">
+    <meta name="keywords" content="home care, monitoring pasien, kunjungan medis, care visit, sistem kesehatan">
+    <meta name="author" content="CareVisit Monitor">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="<?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' : ''; ?><?php echo APP_NAME; ?>">
+    <meta property="og:description" content="Sistem monitoring pasien binaan dan kunjungan home care terintegrasi.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo BASE_URL; ?>">
+    <meta property="og:site_name" content="<?php echo APP_NAME; ?>">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="<?php echo BASE_URL . $_SERVER['REQUEST_URI']; ?>">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/favicon.svg">
+    <link rel="shortcut icon" href="<?php echo BASE_URL; ?>/favicon.ico">
+
+    <script>
+    // Dark mode init
+    (function() {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    })();
+    </script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/carevisit.css">
     <script>
     tailwind.config = {
         darkMode: "class",
@@ -100,4 +129,4 @@
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<body class="bg-surface text-on-surface min-h-screen flex flex-col transition-colors duration-200">

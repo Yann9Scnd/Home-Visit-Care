@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Pasien;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,15 @@ class PasienController extends Controller
     public function index(Request $request)
     {
         $query = Pasien::query();
+
+        if ($request->filled('search')) {
+            $q = $request->search;
+            $query->where(function ($qry) use ($q) {
+                $qry->where('nama_pasien', 'like', "%{$q}%")
+                     ->orWhere('kode_pasien', 'like', "%{$q}%")
+                     ->orWhere('nik_dummy', 'like', "%{$q}%");
+            });
+        }
 
         if ($request->filled('kategori')) {
             $query->where('kategori_pasien', $request->kategori);
@@ -60,6 +70,32 @@ class PasienController extends Controller
     }
 
     /**
+     * POST /api/pasien/register — Public self-registration (no auth).
+     */
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'nama_pasien'       => 'required|string|max:200',
+            'nik_dummy'         => 'required|string|size:16|unique:pasiens,nik_dummy',
+            'nomor_hp_keluarga' => 'required|string|max:20',
+            'alamat'            => 'nullable|string',
+            'tanggal_lahir'     => 'nullable|date',
+            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,post_stroke,hamil,anak,bayi,lainnya',
+        ]);
+
+        $validated['kode_pasien'] = 'REG-' . strtoupper(substr(uniqid(), -6));
+        $pasien = Pasien::create($validated);
+
+        ActivityLog::log('created', 'Pasien', $pasien->id, 'Pasien #' . $pasien->id . ' registrasi mandiri', null, $validated);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Registrasi berhasil. Kode pasien Anda: ' . $pasien->kode_pasien,
+            'data'    => $pasien,
+        ], 201);
+    }
+
+    /**
      * GET /api/pasien/{id}
      */
     public function show(Pasien $pasien)
@@ -94,6 +130,8 @@ class PasienController extends Controller
 
         $pasien = Pasien::create($validated);
 
+        ActivityLog::log('created', 'Pasien', $pasien->id, 'Pasien ' . $pasien->nama_pasien . ' ditambahkan', null, $validated);
+
         return response()->json([
             'status'  => 'success',
             'message' => 'Pasien berhasil ditambahkan.',
@@ -116,7 +154,10 @@ class PasienController extends Controller
             'kategori_pasien'   => 'sometimes|in:lansia,hipertensi,diabetes,pasca_rawat,lainnya',
         ]);
 
+        $old = $pasien->toArray();
         $pasien->update($validated);
+
+        ActivityLog::log('updated', 'Pasien', $pasien->id, 'Pasien ' . $pasien->nama_pasien . ' diperbarui', $old, $validated);
 
         return response()->json([
             'status'  => 'success',
@@ -158,7 +199,10 @@ class PasienController extends Controller
      */
     public function destroy(Pasien $pasien)
     {
+        $old = $pasien->toArray();
         $pasien->delete();
+
+        ActivityLog::log('deleted', 'Pasien', $old['id'], 'Pasien ' . $old['nama_pasien'] . ' dihapus', $old, null);
 
         return response()->json([
             'status'  => 'success',

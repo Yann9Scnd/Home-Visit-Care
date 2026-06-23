@@ -13,6 +13,7 @@
       ['href' => '/pages/admin/petugas.php',    'icon' => 'medical_services', 'label' => 'Petugas',            'page' => 'petugas'],
       ['href' => '/pages/admin/jadwal.php',     'icon' => 'event',            'label' => 'Jadwal Kunjungan',   'page' => 'jadwal'],
       ['href' => '/pages/admin/laporan.php',    'icon' => 'assessment',       'label' => 'Laporan',            'page' => 'laporan'],
+      ['href' => '/pages/admin/activity-logs.php', 'icon' => 'history',       'label' => 'Activity Logs',      'page' => 'activity-logs'],
     ];
     foreach ($menuItems as $item):
       $isActive = ($currentPage === $item['page']);
@@ -27,10 +28,11 @@
     <?php endforeach; ?>
   </nav>
   <div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
-    <a href="#" class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 font-label-md text-label-md transition-all">
-      <span class="material-symbols-outlined">settings</span>
-      <span>Settings</span>
-    </a>
+    <button onclick="toggleDarkMode()"
+            class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 font-label-md text-label-md transition-all w-full cursor-pointer bg-transparent border-none text-left theme-toggle">
+      <span class="material-symbols-outlined theme-toggle-icon">dark_mode</span>
+      <span class="theme-toggle-label">Dark Mode</span>
+    </button>
     <a href="<?php echo BASE_URL; ?>/pages/auth/logout.php"
        class="flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 font-label-md text-label-md transition-all">
       <span class="material-symbols-outlined">logout</span>

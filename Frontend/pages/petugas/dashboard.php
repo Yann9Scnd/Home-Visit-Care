@@ -9,14 +9,13 @@ $userId = currentUser()['id'] ?? 0;
 $resMon  = apiGet('/monitoring', ['per_page' => 10]);
 $monList = $resMon['body']['data']['data'] ?? [];
 
-$resJadwal = apiGet('/jadwal', ['petugas_id' => $userId, 'status' => 'terjadwal']);
-$jadwalHariIni = $resJadwal['body']['data']['data'][0] ?? null;
+$resStats = apiGet('/dashboard/petugas');
+$statsData = $resStats['body']['data'] ?? [];
 
-$stats = [
-  'kunjungan_hari' => 4,
-  'pasien_ditangani' => 12,
-  'jadwal_tersisa' => 3,
-];
+$kunjunganHari  = $statsData['kunjungan_hari_ini'] ?? 0;
+$pasienDitangani = $statsData['pasien_ditangani'] ?? 0;
+$jadwalTersisa  = $statsData['jadwal_tersisa'] ?? 0;
+$nextVisitData  = $statsData['next_visit'] ?? null;
 
 $pageTitle = 'Dashboard Petugas';
 require_once __DIR__ . '/../../components/layouts/head.php';
@@ -38,27 +37,27 @@ require_once __DIR__ . '/../../components/layouts/head.php';
         <div class="bg-white rounded-xl border border-outline-variant p-6">
           <div class="p-3 bg-primary-fixed rounded-lg w-fit mb-4"><span class="material-symbols-outlined text-primary">today</span></div>
           <p class="text-label-sm text-outline uppercase">Kunjungan Hari Ini</p>
-          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $stats['kunjungan_hari']; ?></p>
+          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $kunjunganHari; ?></p>
         </div>
         <div class="bg-white rounded-xl border border-outline-variant p-6">
           <div class="p-3 bg-secondary-container rounded-lg w-fit mb-4"><span class="material-symbols-outlined text-secondary">group</span></div>
           <p class="text-label-sm text-outline uppercase">Pasien Ditangani</p>
-          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $stats['pasien_ditangani']; ?></p>
+          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $pasienDitangani; ?></p>
         </div>
         <div class="bg-white rounded-xl border border-outline-variant p-6">
           <div class="p-3 bg-tertiary-fixed rounded-lg w-fit mb-4"><span class="material-symbols-outlined text-on-tertiary-container">event</span></div>
           <p class="text-label-sm text-outline uppercase">Jadwal Tersisa</p>
-          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $stats['jadwal_tersisa']; ?></p>
+          <p class="font-headline-lg text-headline-lg text-primary mt-1"><?php echo $jadwalTersisa; ?></p>
         </div>
       </div>
 
-      <?php if ($jadwalHariIni): ?>
+      <?php if ($nextVisitData): ?>
       <div class="bg-secondary-container rounded-xl p-6 flex items-center justify-between">
         <div class="flex items-center gap-4">
           <span class="material-symbols-outlined text-[40px] text-secondary">event_upcoming</span>
           <div>
             <p class="font-label-md text-primary font-semibold">Kunjungan Berikutnya</p>
-            <p class="text-body-md text-primary"><?php echo htmlspecialchars($jadwalHariIni['pasien']['nama_pasien'] ?? '-'); ?> — <?php echo $jadwalHariIni['jam_mulai']; ?> WIB</p>
+            <p class="text-body-md text-primary"><?php echo htmlspecialchars($nextVisitData['pasien']['nama_pasien'] ?? '-'); ?> — <?php echo $nextVisitData['jam_mulai'] ?? '-'; ?> WIB</p>
           </div>
         </div>
         <a href="jadwal.php" class="text-on-secondary-container font-label-md no-underline hover:underline">Lihat All</a>

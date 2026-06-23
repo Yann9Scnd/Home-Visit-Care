@@ -4,16 +4,43 @@
  * Konfigurasi global aplikasi CareVisit Monitor - Frontend PHP Native
  */
 
-// Pastikan session sudah dimulai
+// ── URL Backend API ───────────────────────────────────────────
+define('API_BASE_URL', getenv('API_BASE_URL') ?: 'http://localhost:8000/api');   // Ganti sesuai server backend Laravel atau atur di Environment Variables
+
+// ── URL Base Frontend ─────────────────────────────────────────
+if (!defined('BASE_URL')) {
+    $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https://' : 'http://';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8080';
+    define('BASE_URL', $protocol . $host);
+}
+
+// ── CSRF Protection ──────────────────────────────────────────
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (empty($_SESSION['_csrf_token'])) {
+    $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
+}
 
-// ── URL Backend API ───────────────────────────────────────────
-define('API_BASE_URL', 'http://localhost:8000/api');   // Ganti sesuai server backend Laravel
+/**
+ * Generate CSRF hidden field.
+ */
+function csrfField(): string
+{
+    return '<input type="hidden" name="_csrf_token" value="' . $_SESSION['_csrf_token'] . '">';
+}
 
-// ── URL Base Frontend ─────────────────────────────────────────
-define('BASE_URL', 'http://localhost:8080');           // URL server frontend ini
+/**
+ * Validate CSRF token from POST request.
+ */
+function validateCsrf(): void
+{
+    $token = $_POST['_csrf_token'] ?? '';
+    if ($token !== ($_SESSION['_csrf_token'] ?? '')) {
+        http_response_code(419);
+        die('CSRF token tidak valid. Silakan muat ulang halaman.');
+    }
+}
 
 // ── App Info ──────────────────────────────────────────────────
 define('APP_NAME', 'CareVisit Monitor');
