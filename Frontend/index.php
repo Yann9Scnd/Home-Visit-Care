@@ -20,7 +20,7 @@ require_once __DIR__ . '/components/layouts/head.php';
 
 <main class="flex-grow">
   <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-surface-container-low min-h-[600px] flex items-center">
+  <section class="relative overflow-hidden bg-surface-container-low min-h-[500px] md:min-h-[600px] flex items-center pt-24 pb-16 md:py-0">
     <div class="absolute inset-0 z-0">
       <div class="absolute inset-0 overflow-hidden">
         <img id="bg-img-1" src="<?php echo BASE_URL; ?>/assets/image/image-welcome/image.jpg" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100" alt="Home Care">
@@ -29,20 +29,20 @@ require_once __DIR__ . '/components/layouts/head.php';
       <div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-surface-container-low/80 to-transparent z-10"></div>
       <div class="absolute inset-0 bg-primary-container/5"></div>
     </div>
-    <div class="container mx-auto px-margin-desktop relative z-20 max-w-container-max">
+    <div class="container mx-auto px-4 md:px-margin-desktop relative z-20 max-w-container-max">
       <div class="max-w-2xl">
-        <h1 class="font-display-lg text-display-lg text-primary mb-6 leading-tight">Monitoring Pasien Home Care Secara Terintegrasi</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+        <h1 class="text-3xl md:text-display-lg font-semibold text-primary mb-6 leading-tight">Monitoring Pasien Home Care Secara Terintegrasi</h1>
+        <p class="text-base md:text-body-lg text-on-surface-variant mb-10 max-w-xl">
           Sistem monitoring pasien binaan untuk membantu petugas kesehatan dan keluarga memantau riwayat kunjungan serta tindak lanjut secara terstruktur.
         </p>
-        <div class="flex flex-wrap gap-4">
+        <div class="flex flex-col sm:flex-row gap-4">
           <a href="<?php echo BASE_URL; ?>/pages/pasien/cari.php"
-             class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md flex items-center gap-2 no-underline hover:opacity-90 transition-all">
+             class="bg-primary text-on-primary px-6 py-3.5 rounded-lg font-medium text-sm flex items-center justify-center gap-2 no-underline hover:opacity-90 transition-all w-full sm:w-auto">
             <span class="material-symbols-outlined">search</span>
             Cari Data Pasien
           </a>
           <a href="<?php echo BASE_URL; ?>/pages/pasien/layanan.php"
-             class="border-2 border-primary text-primary px-8 py-4 rounded-lg font-label-md text-label-md flex items-center gap-2 no-underline hover:bg-primary hover:text-on-primary transition-all">
+             class="border-2 border-primary text-primary px-6 py-3.5 rounded-lg font-medium text-sm flex items-center justify-center gap-2 no-underline hover:bg-primary hover:text-on-primary transition-all w-full sm:w-auto">
             Informasi Layanan
           </a>
         </div>

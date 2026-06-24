@@ -1,3 +1,7 @@
+<?php 
+$isDashboard = (strpos($_SERVER['REQUEST_URI'], '/pages/admin/') !== false || strpos($_SERVER['REQUEST_URI'], '/pages/petugas/') !== false);
+if (!$isDashboard): 
+?>
 <footer class="bg-surface-container-lowest border-t border-outline-variant">
   <div class="w-full py-8 px-margin-desktop max-w-container-max mx-auto">
     <div class="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -13,6 +17,7 @@
     </div>
   </div>
 </footer>
+<?php endif; ?>
 <script>
 function updateThemeToggles(isDark) {
     document.querySelectorAll('.theme-toggle').forEach(function(btn) {

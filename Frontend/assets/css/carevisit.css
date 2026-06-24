@@ -43,23 +43,44 @@ html.dark .bg-surface-container-high {
 }
 
 html.dark .border-outline-variant {
-  border-color: #444 !important;
+  border-color: #3a3a3a !important;
 }
 
 html.dark .text-on-surface-variant {
-  color: #aaa !important;
+  color: #b0b3b8 !important;
 }
 
 html.dark .text-primary {
-  color: #6dbb8a !important;
+  color: #81c784 !important;
 }
 
 html.dark .text-outline {
-  color: #888 !important;
+  color: #7f8389 !important;
 }
 
 html.dark .text-on-surface {
   color: #e1e1e1 !important;
+}
+
+/* Override background primary (tombol utama dsb) agar terlihat menonjol di dark mode */
+html.dark .bg-primary {
+  background-color: #008f51 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-primary:hover {
+  background-color: #00b365 !important;
+}
+
+html.dark .bg-secondary {
+  background-color: #008f51 !important;
+  color: #ffffff !important;
+}
+
+/* Item aktif menu sidebar di dark mode agar halus dan tidak menyilaukan */
+html.dark .bg-secondary-container {
+  background-color: #1b3d2b !important;
+  color: #81c784 !important;
 }
 
 html.dark .bg-primary-fixed {
@@ -86,9 +107,16 @@ html.dark textarea {
   border-color: #444 !important;
 }
 
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #81c784 !important;
+  box-shadow: 0 0 0 1px #81c784 !important;
+}
+
 html.dark table th {
   background-color: #2a2a2a !important;
-  color: #aaa !important;
+  color: #b0b3b8 !important;
 }
 
 html.dark table td {
