@@ -100,8 +100,8 @@ Aplikasi ini dikembangkan sebagai proyek **Ujian Akhir Semester (UAS) Pemrograma
 
 **1. Clone repository**
 ```bash
-git clone https://github.com/username/simonik.git
-cd simonik
+git clone https://github.com/Yann9Scnd/Home-Visit-Care.git
+cd Home-Visit-Care
 ```
 
 **2. Install dependensi Backend**
