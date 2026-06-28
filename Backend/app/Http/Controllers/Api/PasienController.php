@@ -80,7 +80,7 @@ class PasienController extends Controller
             'nomor_hp_keluarga' => 'required|string|max:20',
             'alamat'            => 'nullable|string',
             'tanggal_lahir'     => 'nullable|date',
-            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,post_stroke,hamil,anak,bayi,lainnya',
+            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,post_stroke,hamil,anak,bayi,pasca_rawat,lainnya',
         ]);
 
         $validated['kode_pasien'] = 'REG-' . strtoupper(substr(uniqid(), -6));
@@ -120,13 +120,17 @@ class PasienController extends Controller
             'jenis_kelamin'     => 'required|in:L,P',
             'alamat'            => 'required|string',
             'nomor_hp_keluarga' => 'required|string|max:20',
-            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,pasca_rawat,lainnya',
+            'kategori_pasien'   => 'required|in:lansia,hipertensi,diabetes,post_stroke,hamil,anak,bayi,pasca_rawat,lainnya',
         ]);
 
         // Generate kode_pasien otomatis: PAS-YYYY-XXX
         $year  = date('Y');
-        $count = Pasien::whereYear('created_at', $year)->count() + 1;
-        $validated['kode_pasien'] = 'PAS-' . $year . '-' . str_pad($count, 3, '0', STR_PAD_LEFT);
+        $prefix = 'PAS-' . $year . '-';
+        $last = Pasien::where('kode_pasien', 'like', $prefix . '%')
+            ->orderByRaw('CAST(SUBSTRING(kode_pasien, ' . (strlen($prefix) + 1) . ') AS UNSIGNED) DESC')
+            ->value('kode_pasien');
+        $lastNum = $last ? (int) substr($last, strlen($prefix)) : 0;
+        $validated['kode_pasien'] = $prefix . str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
 
         $pasien = Pasien::create($validated);
 
@@ -151,7 +155,7 @@ class PasienController extends Controller
             'jenis_kelamin'     => 'sometimes|in:L,P',
             'alamat'            => 'sometimes|string',
             'nomor_hp_keluarga' => 'sometimes|string|max:20',
-            'kategori_pasien'   => 'sometimes|in:lansia,hipertensi,diabetes,pasca_rawat,lainnya',
+            'kategori_pasien'   => 'sometimes|in:lansia,hipertensi,diabetes,post_stroke,hamil,anak,bayi,pasca_rawat,lainnya',
         ]);
 
         $old = $pasien->toArray();

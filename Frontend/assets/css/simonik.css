@@ -1,0 +1,455 @@
+/* ── CareVisit Monitor ───────────────────────────────────────
+   Global custom styles beyond Tailwind utility classes
+   ─────────────────────────────────────────────────────────── */
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Print styles */
+@media print {
+  .d-flex > aside,
+  .sidebar,
+  .no-print { display: none !important; }
+
+  .d-flex > main,
+  main.ml-64 {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  body { background: #fff !important; color: #000 !important; }
+}
+
+/* ── Dark Mode ──────────────────────────────────────────────── */
+html.dark { color-scheme: dark; }
+
+html.dark, html.dark body {
+  background-color: #121212;
+  color: #e1e1e1;
+}
+
+/* ── Dark: Backgrounds ── */
+html.dark .bg-surface,
+html.dark .bg-surface-container-lowest,
+html.dark .bg-white {
+  background-color: #1e1e1e !important;
+}
+
+html.dark .bg-surface-container-low {
+  background-color: #2a2a2a !important;
+}
+
+html.dark .bg-surface-container-high {
+  background-color: #333333 !important;
+}
+
+html.dark .bg-surface-variant {
+  background-color: #3d3d3d !important;
+}
+
+html.dark .bg-primary {
+  background-color: #005f3a !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-primary:hover {
+  background-color: #007a4a !important;
+}
+
+html.dark .bg-primary-container {
+  background-color: #1b2d3d !important;
+}
+
+html.dark .bg-primary-fixed {
+  background-color: #1a3a2a !important;
+}
+
+html.dark .bg-secondary {
+  background-color: #007a45 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-secondary-container {
+  background-color: #1b3d2b !important;
+}
+
+html.dark .bg-secondary-fixed {
+  background-color: #1a3a2a !important;
+}
+
+html.dark .bg-tertiary-fixed {
+  background-color: #2a2a3d !important;
+}
+
+html.dark .bg-tertiary-container {
+  background-color: #331a00 !important;
+}
+
+html.dark .bg-error {
+  background-color: #93000a !important;
+}
+
+html.dark .bg-error-container {
+  background-color: #3a1a1a !important;
+}
+
+html.dark .bg-on-primary {
+  background-color: #2a2a2a !important;
+}
+
+html.dark .bg-warning {
+  background-color: #d99c1a !important;
+}
+
+html.dark .bg-warning-container {
+  background-color: #3a2a0a !important;
+}
+
+html.dark .bg-danger {
+  background-color: #93000a !important;
+}
+
+html.dark .bg-success {
+  background-color: #1b5e20 !important;
+}
+
+/* ── Dark: Text colors ── */
+html.dark .text-primary {
+  color: #81c784 !important;
+}
+
+html.dark .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.dark .text-on-primary-container {
+  color: #c8e6c9 !important;
+}
+
+html.dark .text-secondary {
+  color: #81c784 !important;
+}
+
+html.dark .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.dark .text-on-secondary-container {
+  color: #a5d6a7 !important;
+}
+
+html.dark .text-secondary-fixed {
+  color: #a5d6a7 !important;
+}
+
+html.dark .text-tertiary {
+  color: #eebd8e !important;
+}
+
+html.dark .text-on-tertiary-fixed {
+  color: #ffdcbc !important;
+}
+
+html.dark .text-error {
+  color: #ffb4ab !important;
+}
+
+html.dark .text-on-error-container {
+  color: #ffdad6 !important;
+}
+
+html.dark .text-on-surface {
+  color: #e1e1e1 !important;
+}
+
+html.dark .text-on-surface-variant {
+  color: #b0b3b8 !important;
+}
+
+html.dark .text-outline {
+  color: #7f8389 !important;
+}
+
+html.dark .text-muted {
+  color: #7f8389 !important;
+}
+
+html.dark .text-dark {
+  color: #e1e1e1 !important;
+}
+
+html.dark .text-white {
+  color: #ffffff !important;
+}
+
+/* ── Dark: Borders ── */
+html.dark .border-outline-variant {
+  border-color: #3a3a3a !important;
+}
+
+html.dark .border-surface-variant {
+  border-color: #46464f !important;
+}
+
+html.dark .border-primary {
+  border-color: #81c784 !important;
+}
+
+html.dark .border-secondary {
+  border-color: #81c784 !important;
+}
+
+html.dark .border-on-primary {
+  border-color: #ffffff !important;
+}
+
+html.dark .border-error {
+  border-color: #ffb4ab !important;
+}
+
+html.dark .bg-white\/70 {
+  background-color: rgba(30, 30, 30, 0.7) !important;
+}
+
+html.dark .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+html.dark .border-outline-variant\/80 {
+  border-color: rgba(58, 58, 58, 0.8) !important;
+}
+
+/* ── Dark: Dividers ── */
+html.dark .divide-outline-variant > * {
+  border-color: #333333 !important;
+}
+
+/* ── Dark: Inputs ── */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #2a2a2a !important;
+  color: #e1e1e1 !important;
+  border-color: #444444 !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #81c784 !important;
+  box-shadow: 0 0 0 1px #81c784 !important;
+}
+
+/* ── Dark: Tables ── */
+html.dark table th {
+  background-color: #2a2a2a !important;
+  color: #b0b3b8 !important;
+}
+
+html.dark table td {
+  background-color: #1e1e1e !important;
+  color: #cccccc !important;
+}
+
+html.dark tr:hover td {
+  background-color: #2a2a2a !important;
+}
+
+/* ── Dark: Navbar ── */
+html.dark .d-flex > aside {
+  background-color: #1a1a1a !important;
+  border-color: #333333 !important;
+}
+
+/* ── Dark: Shadows ── */
+html.dark .shadow-sm {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important;
+}
+
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-2xl {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.2) !important;
+}
+
+html.dark .shadow-primary\/20 {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3) !important;
+}
+
+/* ── Dark: Hover states ── */
+html.dark .hover\:bg-primary:hover {
+  background-color: #007a4a !important;
+}
+
+html.dark .hover\:bg-primary\/5:hover {
+  background-color: rgba(129, 199, 132, 0.05) !important;
+}
+
+html.dark .hover\:bg-primary-container:hover {
+  background-color: #1b2d3d !important;
+}
+
+html.dark .hover\:bg-surface-container-low:hover {
+  background-color: #2a2a2a !important;
+}
+
+html.dark .hover\:bg-surface-container-lowest:hover {
+  background-color: #1e1e1e !important;
+}
+
+html.dark .hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .hover\:bg-opacity-90:hover {
+  opacity: 0.9 !important;
+}
+
+html.dark .hover\:text-on-primary:hover {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:text-secondary:hover {
+  color: #81c784 !important;
+}
+
+html.dark .hover\:border-secondary:hover {
+  border-color: #81c784 !important;
+}
+
+html.dark .hover\:bg-error-container:hover {
+  background-color: #3a1a1a !important;
+}
+
+/* ── Dark: Group hover ── */
+html.dark .group:hover .group-hover\:bg-secondary {
+  background-color: #008f51 !important;
+}
+
+html.dark .group:hover .group-hover\:text-on-secondary {
+  color: #ffffff !important;
+}
+
+/* ── Dark: Gradients ── */
+html.dark .from-surface-container-low {
+  --tw-gradient-from: #2a2a2a !important;
+}
+
+html.dark .via-surface-container-low\/80 {
+  --tw-gradient-from: #2a2a2a !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(42, 42, 42, 0.8), var(--tw-gradient-to, transparent) !important;
+}
+
+html.dark .from-primary {
+  --tw-gradient-from: #005f3a !important;
+}
+
+html.dark .to-secondary {
+  --tw-gradient-to: #008f51 !important;
+}
+
+/* ── Dark: Scrollbar ── */
+html.dark ::-webkit-scrollbar-track { background: #1a1a1a; }
+html.dark ::-webkit-scrollbar-thumb { background: #555555; }
+
+/* Modal scroll lock */
+body.overflow-hidden { overflow: hidden; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f5f3f6; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #c4c6ce; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #74777e; }
+
+/* Status dots animation */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.status-pulse { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(15, 39, 68, 0.1);
+}
+
+/* Table row actions fade-in */
+.row-actions {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+tr:hover .row-actions { opacity: 1; }
+
+/* ── Responsive Sidebar & Dashboard ──────────────────────────────── */
+@media (max-width: 1023px) {
+  /* Hilangkan margin kiri pada main content agar memenuhi layar penuh di mobile */
+  main.ml-64, .ml-64 {
+    margin-left: 0 !important;
+  }
+  
+  /* Sembunyikan sidebar ke luar layar kiri secara default */
+  aside.fixed {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* Tampilkan sidebar kembali saat kelas .show-sidebar ditambahkan */
+  aside.fixed.show-sidebar {
+    transform: translateX(0) !important;
+  }
+  
+  /* Penyesuaian margin/padding header di mobile agar lebih rapi */
+  main header {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    height: auto !important;
+    min-height: 64px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Sembunyikan deskripsi subjudul di bawah judul header agar tidak makan tempat di mobile */
+  main header p {
+    display: none !important;
+  }
+
+  /* Sembunyikan input cari di header pada layar mobile (biang kerok overflow horizontal) */
+  main header .relative {
+    display: none !important;
+  }
+
+  /* Sembunyikan teks nama & role profil di sebelah avatar di mobile */
+  main header .flex.flex-col {
+    display: none !important;
+  }
+
+  /* Hilangkan border pembatas profil di mobile */
+  main header .border-l {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
+  /* Batasi lebar judul header agar disingkat otomatis dengan titik tiga (...) di mobile */
+  main header h2 {
+    font-size: 1.15rem !important;
+    max-width: calc(100vw - 120px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Kecilkan padding kontainer utama dashboard di mobile agar pas di layar HP */
+  main > div.p-8, main > div.p-margin-desktop {
+    padding: 16px !important;
+  }
+}
+

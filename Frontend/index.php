@@ -41,6 +41,11 @@ require_once __DIR__ . '/components/layouts/head.php';
             <span class="material-symbols-outlined">search</span>
             Cari Data Pasien
           </a>
+          <a href="<?php echo BASE_URL; ?>/pages/public/konsultasi.php"
+             class="bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-medium text-sm flex items-center justify-center gap-2 no-underline hover:opacity-90 transition-all w-full sm:w-auto">
+            <span class="material-symbols-outlined">forum</span>
+            Konsultasi Kesehatan
+          </a>
           <a href="<?php echo BASE_URL; ?>/pages/pasien/layanan.php"
              class="border-2 border-primary text-primary px-6 py-3.5 rounded-lg font-medium text-sm flex items-center justify-center gap-2 no-underline hover:bg-primary hover:text-on-primary transition-all w-full sm:w-auto">
             Informasi Layanan
@@ -112,7 +117,7 @@ require_once __DIR__ . '/components/layouts/head.php';
     <div class="max-w-container-max mx-auto">
       <div class="flex flex-col lg:flex-row gap-16 items-center">
         <div class="flex-1">
-          <h2 class="font-headline-lg text-headline-lg mb-8 text-on-primary">Mengapa Menggunakan CareVisit Monitor?</h2>
+          <h2 class="font-headline-lg text-headline-lg mb-8 text-on-primary">Mengapa Menggunakan SIMONIK?</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <?php
             $features = [
@@ -152,8 +157,8 @@ require_once __DIR__ . '/components/layouts/head.php';
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="<?php echo BASE_URL; ?>/pages/pasien/cari.php"
            class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-md text-label-md no-underline hover:scale-105 transition-all">Cari Data Pasien</a>
-        <a href="<?php echo BASE_URL; ?>/pages/auth/login.php"
-           class="bg-surface text-primary border border-primary px-10 py-4 rounded-full font-label-md text-label-md no-underline hover:bg-primary/5 transition-all">Login Petugas</a>
+        <a href="<?php echo BASE_URL; ?>/pages/pasien/cari.php"
+           class="bg-surface text-primary border border-primary px-10 py-4 rounded-full font-label-md text-label-md no-underline hover:bg-primary/5 transition-all">Cek Jadwal Pasien</a>
       </div>
     </div>
   </section>

@@ -20,7 +20,7 @@ $layananList = [
   [
     'icon' => 'elderly',
     'title' => 'Perawatan Lansia',
-    'desc'  => 'Layanan home care komprehensif untuk manula mulai dari bantuan ADL, pemberian obat, hingga fisioterapi dasar.',
+    'desc'  => 'Layanan home care komprehensif untuk lansia mulai dari bantuan aktivitas harian, pemberian obat, hingga fisioterapi dasar.',
     'color' => 'bg-tertiary-fixed',
     'iconBg'=> 'bg-tertiary-container',
   ],
@@ -62,12 +62,12 @@ require_once __DIR__ . '/../../components/layouts/head.php';
 
 <main class="flex-grow">
   <!-- Hero -->
-  <section class="relative py-24 px-margin-mobile md:px-margin-desktop text-center overflow-hidden" style="background:#faf9fc">
+  <section class="relative py-24 px-margin-mobile md:px-margin-desktop text-center overflow-hidden bg-surface-container-low" style="background:#faf9fc">
     <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#001229 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
     <div class="max-w-3xl mx-auto relative z-10">
       <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed text-primary text-label-sm mb-6">Layanan Medis Profesional di Rumah Anda</span>
       <h1 class="font-headline-lg text-headline-lg md:text-[44px] text-primary mb-6 leading-tight">Rawat Orang Tersayang <br>Tanpa Harus ke Rumah Sakit</h1>
-      <p class="text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">CareVisit menghadirkan tenaga medis profesional langsung ke rumah Anda dengan protokol keselamatan tinggi dan sentuhan hangat keluarga.</p>
+      <p class="text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">SIMONIK menghadirkan tenaga medis profesional langsung ke rumah Anda dengan protokol keselamatan tinggi dan sentuhan hangat keluarga.</p>
       <a href="cari.php" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-xl text-label-md font-label-md shadow-lg shadow-primary/20 hover:bg-opacity-90 transition-all no-underline">Mulai Konsultasi Sekarang</a>
     </div>
   </section>
@@ -76,7 +76,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
   <section class="py-20 px-margin-mobile md:px-margin-desktop bg-white">
     <div class="max-w-container-max mx-auto">
       <div class="text-center mb-14">
-        <p class="text-label-sm text-secondary uppercase tracking-widest mb-2">Apa yang Kami Tawarkan</p>
+        <p class="text-label-sm text-secondary uppercase tracking-widest mb-2">Yang Kami Sediakan</p>
         <h2 class="font-headline-lg text-headline-lg text-primary">Layanan Unggulan Home Care</h2>
         <p class="text-on-surface-variant mt-3">Dari perawatan luka hingga fisioterapi, semua bisa dilakukan di rumah.</p>
       </div>
@@ -98,7 +98,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
   </section>
 
   <!-- Keunggulan -->
-  <section class="py-20 px-margin-mobile md:px-margin-desktop" style="background:#f5f7fa">
+  <section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container-low" style="background:#f5f7fa">
     <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
         <p class="text-label-sm text-secondary uppercase tracking-widest mb-2">Kenapa Memilih Kami</p>
@@ -136,7 +136,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       <p class="text-body-lg text-on-primary/80 mb-8 max-w-xl mx-auto">Cukup klik tombol di bawah, tim kami akan menghubungi Anda dalam 2 jam untuk menyesuaikan jadwal kunjungan.</p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="cari.php" class="inline-flex items-center gap-2 bg-on-primary text-primary px-8 py-4 rounded-xl text-label-md font-label-md hover:bg-surface-container-lowest transition-all no-underline">Cari Data Pasien</a>
-        <a href="jadwal.php" class="inline-flex items-center gap-2 border border-on-primary text-on-primary px-8 py-4 rounded-xl text-label-md font-label-md hover:bg-white/10 transition-all no-underline">Lihat Jadwal Kunjungan</a>
+        <a href="jadwal.php" class="inline-flex items-center gap-2 border border-on-primary text-on-primary px-8 py-4 rounded-xl text-label-md font-label-md hover:bg-white/10 transition-all no-underline">Info Jadwal Kunjungan</a>
       </div>
     </div>
   </section>

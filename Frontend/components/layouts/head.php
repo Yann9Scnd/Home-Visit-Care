@@ -1,12 +1,17 @@
+<?php
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' : ''; ?><?php echo APP_NAME; ?></title>
-    <meta name="description" content="Sistem monitoring pasien binaan dan kunjungan home care. Bantu petugas kesehatan memantau kondisi pasien secara terstruktur.">
-    <meta name="keywords" content="home care, monitoring pasien, kunjungan medis, care visit, sistem kesehatan">
-    <meta name="author" content="CareVisit Monitor">
+    <meta name="description" content="Sistem Monitoring Kesehatan Home Care — pantau kondisi pasien binaan secara terstruktur dan terdokumentasi.">
+    <meta name="keywords" content="home care, monitoring pasien, kunjungan medis, simonik, sistem kesehatan">
+    <meta name="author" content="SIMONIK">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -35,7 +40,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/carevisit.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/simonik.css">
     <script>
     tailwind.config = {
         darkMode: "class",

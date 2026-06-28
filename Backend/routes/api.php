@@ -21,6 +21,7 @@ Route::get('/public/stats', [DashboardController::class, 'publicStats']);
 Route::post('/pasien/register', [PasienController::class, 'register'])->middleware('throttle:3,1');
 Route::get('/pasien/search', [PasienController::class, 'search']);
 Route::get('/pasien/{kode_pasien}/monitoring', [PasienController::class, 'monitoringByKodePasien']);
+Route::post('/konsultasi', [App\Http\Controllers\Api\KonsultasiController::class, 'store'])->middleware('throttle:3,1');
 
 Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -68,4 +69,9 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
 
     // Activity Log: admin only
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])->middleware('role:admin');
+
+    // Konsultasi: admin only
+    Route::get('/konsultasi', [App\Http\Controllers\Api\KonsultasiController::class, 'index'])->middleware('role:admin');
+    Route::get('/konsultasi/{id}', [App\Http\Controllers\Api\KonsultasiController::class, 'show'])->middleware('role:admin');
+    Route::patch('/konsultasi/{id}', [App\Http\Controllers\Api\KonsultasiController::class, 'update'])->middleware('role:admin');
 });

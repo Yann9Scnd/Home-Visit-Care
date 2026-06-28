@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'leaflet' => [
+        'tile_url' => env('LEAFLET_TILE_URL', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'),
+        'attribution' => env('LEAFLET_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'),
+    ],
+
 ];

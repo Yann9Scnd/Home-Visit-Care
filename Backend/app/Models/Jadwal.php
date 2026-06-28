@@ -14,10 +14,13 @@ class Jadwal extends Model
     protected $fillable = [
         'pasien_id',
         'petugas_id',
+        'dokter_id',
+        'monitoring_id',
         'tanggal_kunjungan',
         'jam_mulai',
         'jam_selesai',
-        'status',   // terjadwal | selesai | ditunda
+        'jenis_kunjungan',
+        'status_jadwal',
         'catatan',
     ];
 
@@ -33,5 +36,15 @@ class Jadwal extends Model
     public function petugas()
     {
         return $this->belongsTo(User::class, 'petugas_id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo(Dokter::class);
+    }
+
+    public function monitoring()
+    {
+        return $this->belongsTo(Monitoring::class, 'monitoring_id');
     }
 }

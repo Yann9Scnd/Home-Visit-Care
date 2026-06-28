@@ -1,11 +1,14 @@
 <?php
 /**
  * config/config.php
- * Konfigurasi global aplikasi CareVisit Monitor - Frontend PHP Native
+ * Konfigurasi global aplikasi SIMONIK - Frontend PHP Native
  */
 
 // ── URL Backend API ───────────────────────────────────────────
-define('API_BASE_URL', getenv('API_BASE_URL') ?: 'http://localhost:8000/api');   // Ganti sesuai server backend Laravel atau atur di Environment Variables
+define('API_BASE_URL', getenv('API_BASE_URL') ?: 'https://adminsimonik.yanndev.my.id/api');
+
+// ── URL Admin Panel (Laravel Blade) ───────────────────────────
+define('ADMIN_BASE_URL', getenv('ADMIN_BASE_URL') ?: 'https://adminsimonik.yanndev.my.id');
 
 // ── URL Base Frontend ─────────────────────────────────────────
 if (!defined('BASE_URL')) {
@@ -43,8 +46,8 @@ function validateCsrf(): void
 }
 
 // ── App Info ──────────────────────────────────────────────────
-define('APP_NAME', 'CareVisit Monitor');
-define('APP_VERSION', '2.4');
+define('APP_NAME', 'SIMONIK');
+define('APP_VERSION', '3.0');
 
 // ── Label helper ─────────────────────────────────────────────
 function statusLabel(string $status): array
@@ -63,11 +66,16 @@ function statusLabel(string $status): array
 function kategoriLabel(string $k): string
 {
     return match ($k) {
-        'lansia'      => 'Lansia',
-        'hipertensi'  => 'Hipertensi',
-        'diabetes'    => 'Diabetes',
-        'pasca_rawat' => 'Pasca Rawat',
-        default       => 'Lainnya',
+        'lansia'       => 'Lansia',
+        'hipertensi'   => 'Hipertensi',
+        'diabetes'     => 'Diabetes',
+        'post_stroke'  => 'Post Stroke',
+        'hamil'        => 'Ibu Hamil',
+        'anak'         => 'Anak',
+        'bayi'         => 'Bayi',
+        'pasca_rawat'  => 'Pasca Rawat',
+        'lainnya'      => 'Lainnya',
+        default        => 'Lainnya',
     };
 }
 

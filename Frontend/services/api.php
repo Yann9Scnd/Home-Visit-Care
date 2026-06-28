@@ -168,7 +168,7 @@ function hasRole(string $role): bool
 function requireLogin(string $requiredRole = ''): void
 {
     if (! isLoggedIn()) {
-        header('Location: ' . BASE_URL . '/pages/auth/login.php');
+        header('Location: ' . BASE_URL . '/index.php');
         exit;
     }
 

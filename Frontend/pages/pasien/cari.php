@@ -26,6 +26,23 @@ if ($found) {
 }
 
 $pageTitle = 'Cari Pasien';
+
+// Helper: nama hari dalam bahasa Indonesia
+function namaHariIndonesia(string $tanggal): string {
+    $hariEn = date('l', strtotime($tanggal));
+    $map = [
+        'Monday'    => 'Senin',
+        'Tuesday'   => 'Selasa',
+        'Wednesday' => 'Rabu',
+        'Thursday'  => 'Kamis',
+        'Friday'    => 'Jumat',
+        'Saturday'  => 'Sabtu',
+        'Sunday'    => 'Minggu',
+    ];
+    $hariId = $map[$hariEn] ?? $hariEn;
+    return $hariId . ', ' . date('d M Y', strtotime($tanggal));
+}
+
 require_once __DIR__ . '/../../components/layouts/head.php';
 ?>
 
@@ -33,7 +50,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
 
 <main class="flex-grow">
   <!-- Hero Search -->
-  <section class="relative py-20 px-margin-mobile md:px-margin-desktop overflow-hidden" style="background:#faf9fc">
+  <section class="relative py-20 px-margin-mobile md:px-margin-desktop overflow-hidden bg-surface-container-low" style="background:#faf9fc">
     <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#001229 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
     <div class="max-w-4xl mx-auto relative z-10 text-center">
       <h1 class="font-headline-lg text-headline-lg md:text-[40px] text-primary mb-4">Pencarian Riwayat Monitoring</h1>
@@ -128,7 +145,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
                 <span class="w-2 h-2 rounded-full bg-white/70"></span>
                 <?php echo $s['label']; ?>
               </span>
-              <span class="text-outline text-label-sm">Update: baru saja</span>
+              <span class="text-outline text-label-sm">Diperbarui: baru saja</span>
             </div>
             <?php if ($latestMon): ?>
             <div class="mt-6 p-4 bg-surface-container-low rounded-lg">
@@ -143,13 +160,29 @@ require_once __DIR__ . '/../../components/layouts/head.php';
             <?php endif; ?>
           </div>
 
-          <div class="bg-primary-container rounded-xl p-6 shadow-lg relative overflow-hidden">
+          <?php if ($status === 'perlu_rujukan'): ?>
+          <div class="bg-error-container rounded-xl p-6 shadow-lg relative overflow-hidden border-2 border-error">
             <div class="absolute -right-4 -bottom-4 opacity-10">
-              <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">medical_information</span>
+              <span class="material-symbols-outlined text-[120px] text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
             </div>
-            <h3 class="font-headline-md text-headline-md mb-2 text-on-primary">Saran Dokter</h3>
-            <p class="text-on-primary-container font-body-md text-body-md mb-4 leading-relaxed"><?php echo htmlspecialchars($latestMon['rekomendasi'] ?? 'Jaga pola makan rendah garam dan pastikan istirahat cukup 7-8 jam per hari.'); ?></p>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="material-symbols-outlined text-error text-3xl">emergency</span>
+              <h3 class="font-headline-md text-headline-md text-error font-bold">Perlu Rujukan</h3>
+            </div>
+            <p class="text-on-error-container font-body-md text-body-md mb-2 leading-relaxed">Kondisi Anda memerlukan penanganan lebih lanjut. Silakan segera menghubungi petugas atau datang ke fasilitas kesehatan terdekat.</p>
+            <?php if ($jadwalBerikut && !empty($jadwalBerikut['dokter']['nama_dokter'])): ?>
+              <p class="text-on-error-container font-label-md mt-2">Dokter rujukan: <strong><?php echo htmlspecialchars($jadwalBerikut['dokter']['nama_dokter']); ?></strong></p>
+            <?php endif; ?>
           </div>
+        <?php endif; ?>
+
+        <div class="bg-primary-container rounded-xl p-6 shadow-lg relative overflow-hidden">
+          <div class="absolute -right-4 -bottom-4 opacity-10">
+            <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">medical_information</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md mb-2 text-on-primary">Saran Dokter</h3>
+          <p class="text-on-primary-container font-body-md text-body-md mb-4 leading-relaxed"><?php echo htmlspecialchars($latestMon['rekomendasi'] ?? 'Jaga pola makan rendah garam dan pastikan istirahat cukup 7-8 jam per hari.'); ?></p>
+        </div>
         </div>
 
         <!-- Jadwal Berikutnya -->
@@ -160,17 +193,30 @@ require_once __DIR__ . '/../../components/layouts/head.php';
               <div class="w-16 h-16 rounded-2xl bg-secondary-container text-on-secondary-container flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[32px]">event_upcoming</span>
               </div>
-              <p class="text-headline-md text-primary mb-1"><?php echo date('l, d M Y', strtotime($jadwalBerikut['tanggal_kunjungan'])); ?></p>
+              <p class="text-headline-md text-primary mb-1"><?php echo namaHariIndonesia($jadwalBerikut['tanggal_kunjungan']); ?></p>
               <p class="text-on-surface-variant font-label-md"><?php echo $jadwalBerikut['jam_mulai']; ?> – <?php echo $jadwalBerikut['jam_selesai']; ?> WIB</p>
             </div>
-            <div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
-              <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary">medical_services</span>
+            <div class="space-y-3">
+              <div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">medical_services</span>
+                </div>
+                <div class="text-left">
+                  <p class="text-label-sm text-outline">Petugas Terjadwal</p>
+                  <p class="text-body-md font-medium text-primary"><?php echo htmlspecialchars($jadwalBerikut['petugas']['name'] ?? '-'); ?></p>
+                </div>
               </div>
-              <div class="text-left">
-                <p class="text-label-sm text-outline">Petugas Terjadwal</p>
-                <p class="text-body-md font-medium text-primary"><?php echo htmlspecialchars($jadwalBerikut['petugas']['name'] ?? '-'); ?></p>
+              <?php if (!empty($jadwalBerikut['dokter']['nama_dokter'])): ?>
+              <div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+                <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-secondary">stethoscope</span>
+                </div>
+                <div class="text-left">
+                  <p class="text-label-sm text-outline">Dokter Penanggung Jawab</p>
+                  <p class="text-body-md font-medium text-primary"><?php echo htmlspecialchars($jadwalBerikut['dokter']['nama_dokter']); ?></p>
+                </div>
               </div>
+              <?php endif; ?>
             </div>
           <?php else: ?>
             <div class="flex-grow flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-surface-variant rounded-2xl text-muted">

@@ -13,8 +13,8 @@ require_once __DIR__ . '/../components/layouts/head.php';
     <h1 class="font-headline-lg text-headline-lg text-primary mb-3">403 — Akses Ditolak</h1>
     <p class="text-body-md text-on-surface-variant mb-8">Anda tidak memiliki izin untuk mengakses halaman ini. Silakan hubungi administrator jika Anda yakin ini adalah kesalahan.</p>
     <div class="flex flex-wrap justify-center gap-4">
-      <a href="<?php echo BASE_URL; ?>/pages/auth/login.php" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-xl font-label-md no-underline hover:opacity-90 transition-all">
-        <span class="material-symbols-outlined">login</span> Kembali ke Login
+      <a href="<?php echo BASE_URL; ?>/index.php" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-xl font-label-md no-underline hover:opacity-90 transition-all">
+        <span class="material-symbols-outlined">home</span> Kembali ke Beranda
       </a>
       <a href="<?php echo BASE_URL; ?>/index.php" class="inline-flex items-center gap-2 border border-outline-variant text-on-surface-variant px-8 py-3 rounded-xl font-label-md no-underline hover:bg-surface-container-low transition-all">
         <span class="material-symbols-outlined">home</span> Beranda

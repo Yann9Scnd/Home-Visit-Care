@@ -1,0 +1,136 @@
+@extends('layouts.auth')
+
+@section('title', 'Login Petugas')
+
+@section('content')
+<main class="flex w-full min-h-screen flex-col md:flex-row overflow-hidden">
+  <section class="relative hidden md:flex md:w-1/2 lg:w-3/5 items-center justify-center p-12 overflow-hidden bg-primary-container">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary-container/90 via-primary-container/70 to-transparent z-10"></div>
+    </div>
+    <div class="relative z-10 max-w-xl text-on-primary-container">
+      <div class="mb-8 inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
+        <span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+        <span class="font-label-md text-label-md tracking-wider">SISTEM MONITORING</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg mb-6 leading-tight">Sistem Monitoring Kunjungan Medis Terpadu &amp; Terpercaya.</h1>
+      <p class="font-body-lg text-body-lg text-on-primary-container mb-12 opacity-90 leading-relaxed">Akses dashboard administrasi untuk mengelola jadwal petugas, rekam medis pasien, dan laporan kunjungan secara langsung.</p>
+      <div class="grid grid-cols-2 gap-8 pt-8 border-t border-white/10">
+        <div>
+          <p class="font-headline-md text-headline-md text-secondary-fixed mb-1">500+</p>
+          <p class="font-label-sm text-label-sm text-on-primary-container opacity-80">Kunjungan/Hari</p>
+        </div>
+        <div>
+          <p class="font-headline-md text-headline-md text-secondary-fixed mb-1">99.9%</p>
+          <p class="font-label-sm text-label-sm text-on-primary-container opacity-80">Data Akurasi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flex-1 bg-surface-container-lowest flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+    <div class="w-full max-w-md">
+      <div class="md:hidden flex items-center gap-3 mb-10">
+        <img src="{{ asset('assets/image/logo/logo.jpeg') }}" alt="SIMONIK" class="w-12 h-12 rounded-xl object-cover">
+        <div>
+          <h2 class="font-headline-md text-headline-md text-primary leading-none">SIMONIK</h2>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">Panel Admin</p>
+        </div>
+      </div>
+
+      <div class="mb-10">
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-2">Selamat Datang</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Silakan masuk ke akun <span class="font-medium text-primary">Panel Admin</span> Anda.</p>
+      </div>
+
+      {{-- Tampilkan Alert jika ada error login --}}
+      @if ($errors->any())
+        <div class="bg-error-container text-error px-4 py-3 rounded-lg font-label-sm mb-6 border border-error/20 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">error</span>
+          <span>{{ $errors->first() }}</span>
+        </div>
+      @endif
+
+      {{-- Tampilkan Alert sukses (misal setelah reset password) --}}
+      @if (session('success'))
+        <div class="bg-success-container text-success px-4 py-3 rounded-lg font-label-sm mb-6 border border-success/20 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <span>{{ session('success') }}</span>
+        </div>
+      @endif
+
+      <form method="POST" action="{{ route('auth.login') }}" class="space-y-6">
+        @csrf
+        <div class="space-y-2">
+          <label class="font-label-md text-label-md text-on-surface block" for="email">Alamat Email</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">mail</span>
+            <input type="email" id="email" name="email" value="{{ old('email') }}"
+                   class="w-full pl-12 pr-4 py-3.5 bg-surface-container rounded-lg border border-outline-variant text-on-surface font-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                   placeholder="nama@simonik.id" required>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <label class="font-label-md text-label-md text-on-surface block" for="password">Kata Sandi</label>
+            <a href="{{ route('auth.forgot-password') }}" class="font-label-sm text-label-sm text-secondary no-underline hover:underline">Lupa Sandi?</a>
+          </div>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+            <input type="password" id="password" name="password"
+                   class="w-full pl-12 pr-12 py-3.5 bg-surface-container rounded-lg border border-outline-variant text-on-surface font-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                   placeholder="••••••••" required>
+            <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" id="togglePassword">
+              <span class="material-symbols-outlined">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center">
+          <label class="flex items-center cursor-pointer">
+            <input type="checkbox" name="remember" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20 transition-all cursor-pointer">
+            <span class="ml-3 font-label-md text-label-md text-on-surface-variant">Ingat saya di perangkat ini</span>
+          </label>
+        </div>
+
+        <button type="submit"
+                class="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+          <span>Masuk Sekarang</span>
+          <span class="material-symbols-outlined">login</span>
+        </button>
+      </form>
+
+      <div class="mt-12 pt-8 border-t border-surface-container-high">
+        <div class="flex items-center gap-2 text-on-surface-variant mb-4">
+          <span class="material-symbols-outlined text-secondary">verified_user</span>
+          <p class="font-label-sm text-label-sm">Enkripsi Data Standar Medis</p>
+        </div>
+        <div class="flex justify-between items-center text-on-surface-variant">
+          <p class="font-label-sm text-label-sm">&copy; {{ date('Y') }} SIMONIK</p>
+          <div class="flex gap-4">
+            <a href="#" class="font-label-sm text-label-sm text-on-surface-variant no-underline hover:text-primary transition-colors">Bantuan</a>
+            <a href="#" class="font-label-sm text-label-sm text-on-surface-variant no-underline hover:text-primary transition-colors">Privasi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+@endsection
+
+@push('scripts')
+<script>
+document.getElementById('togglePassword')?.addEventListener('click', function() {
+    const p = document.getElementById('password');
+    const icon = this.querySelector('.material-symbols-outlined');
+    if (p.type === 'password') {
+        p.type = 'text';
+        icon.textContent = 'visibility_off';
+    } else {
+        p.type = 'password';
+        icon.textContent = 'visibility';
+    }
+});
+</script>
+@endpush

@@ -95,7 +95,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
             <option value="lansia">Lansia</option>
             <option value="hipertensi">Hipertensi</option>
             <option value="diabetes">Diabetes</option>
-            <option value="post_stroke">Post Stroke</option>
+            <option value="post_stroke">Pasca Stroke</option>
             <option value="hamil">Ibu Hamil</option>
             <option value="anak">Anak</option>
             <option value="bayi">Bayi</option>
@@ -132,7 +132,7 @@ require_once __DIR__ . '/../../components/layouts/head.php';
       </form>
 
       <p class="text-center text-label-sm text-on-surface-variant mt-4">
-        Sudah punya akun? <a href="<?php echo BASE_URL; ?>/pages/auth/login.php" class="text-secondary no-underline hover:underline">Login</a>
+        <a href="<?php echo BASE_URL; ?>/index.php" class="text-secondary no-underline hover:underline">Kembali ke Beranda</a>
       </p>
     <?php endif; ?>
   </div>

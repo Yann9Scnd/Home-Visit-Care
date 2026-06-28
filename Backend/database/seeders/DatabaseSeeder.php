@@ -112,7 +112,8 @@ class DatabaseSeeder extends Seeder
             'tanggal_kunjungan' => now()->addDays(3),
             'jam_mulai' => '09:00',
             'jam_selesai' => '10:00',
-            'status' => 'terjadwal',
+            'jenis_kunjungan' => 'Kunjungan Rutin',
+            'status_jadwal' => 'terjadwal',
             'catatan' => 'Kunjungan rutin mingguan',
         ]);
 
@@ -122,7 +123,8 @@ class DatabaseSeeder extends Seeder
             'tanggal_kunjungan' => now()->addDays(5),
             'jam_mulai' => '14:00',
             'jam_selesai' => '15:00',
-            'status' => 'terjadwal',
+            'jenis_kunjungan' => 'Kontrol Rutin',
+            'status_jadwal' => 'terjadwal',
             'catatan' => 'Evaluasi tekanan darah',
         ]);
     }

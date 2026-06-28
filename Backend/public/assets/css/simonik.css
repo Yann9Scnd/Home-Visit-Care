@@ -1,0 +1,134 @@
+/* ── Keep text-dark dark in both modes for contrast on warning bg ── */
+.text-dark { color: #1b1c1e; }
+.dark .text-dark { color: #1c1b1f; }
+
+/* ── Mobile sidebar ── */
+@media (max-width: 1023px) {
+    aside { transform: translateX(-100%); transition: transform 0.3s ease-in-out; }
+    aside.show-sidebar { transform: translateX(0); }
+    .ml-64 { margin-left: 0; }
+}
+
+/* ── Print ── */
+@media print {
+    aside, header, .theme-toggle, .no-print { display: none !important; }
+    .ml-64 { margin-left: 0 !important; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c4c6ce; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #74777e; }
+
+/* ── Transitions ── */
+.transition-all { transition: all 0.2s ease; }
+
+/* ── Charts ── */
+canvas { max-width: 100%; }
+
+/* ── DARK MODE ── */
+.dark { color-scheme: dark; }
+
+/* ── Dark: Backgrounds ── */
+.dark .bg-surface { background-color: #1c1b1f; }
+.dark .bg-surface-container { background-color: #27262b; }
+.dark .bg-surface-container-low { background-color: #222227; }
+.dark .bg-surface-container-lowest { background-color: #161519; }
+.dark .bg-surface-container-high { background-color: #323036; }
+.dark .bg-surface-container-highest { background-color: #3d3b41; }
+.dark .bg-surface-variant { background-color: #46464f; }
+.dark .bg-surface-bright { background-color: #414146; }
+.dark .bg-surface-dim { background-color: #121116; }
+
+.dark .bg-primary { background-color: #b2c8ed; }
+.dark .bg-primary-container { background-color: #324866; }
+.dark .bg-primary-container\/40 { background-color: rgba(50, 72, 102, 0.4); }
+.dark .bg-primary-fixed { background-color: #324866; }
+.dark .bg-primary-fixed-dim { background-color: #001229; }
+
+.dark .bg-secondary { background-color: #2e7d4e; }
+.dark .bg-secondary-container { background-color: #00522d; }
+.dark .bg-secondary-fixed { background-color: #00522d; }
+.dark .bg-secondary-fixed-dim { background-color: #00210f; }
+
+.dark .bg-tertiary-fixed { background-color: #61401a; }
+.dark .bg-tertiary { background-color: #eebd8e; }
+
+.dark .bg-error { background-color: #ffb4ab; }
+.dark .bg-error-container { background-color: #93000a; }
+
+.dark .bg-warning { background-color: #d99c1a; }
+.dark .bg-danger { background-color: #ffb4ab; }
+
+.dark .bg-white { background-color: #222227; }
+
+/* ── Dark: Text colors ── */
+.dark .text-primary { color: #b2c8ed; }
+.dark .text-on-primary { color: #0f2744; }
+.dark .text-on-primary-container { color: #d4e3ff; }
+.dark .text-primary-fixed { color: #d4e3ff; }
+.dark .text-primary-fixed-dim { color: #b2c8ed; }
+
+.dark .text-secondary { color: #7ed99e; }
+.dark .text-on-secondary { color: #003923; }
+.dark .text-on-secondary-container { color: #97f3b5; }
+.dark .text-secondary-fixed { color: #97f3b5; }
+
+.dark .text-tertiary { color: #eebd8e; }
+.dark .text-on-tertiary { color: #3b2000; }
+.dark .text-on-tertiary-container { color: #ffdcbc; }
+
+.dark .text-error { color: #ffb4ab; }
+.dark .text-on-error { color: #690005; }
+.dark .text-on-error-container { color: #ffdad6; }
+
+.dark .text-on-surface { color: #e5e1e6; }
+.dark .text-on-surface-variant { color: #c6c5d0; }
+
+.dark .text-outline { color: #909098; }
+
+.dark .text-dark { color: #e5e1e6; }
+
+/* ── Dark: Border colors ── */
+.dark .border-outline { border-color: #909098; }
+.dark .border-outline-variant { border-color: #46464f; }
+.dark .border-primary { border-color: #b2c8ed; }
+.dark .border-error { border-color: #ffb4ab; }
+.dark .border-surface-container-high { border-color: #323036; }
+
+.dark .border-l-error { border-left-color: #ffb4ab; }
+.dark .border-l-secondary { border-left-color: #7ed99e; }
+.dark .border-l-tertiary-container { border-left-color: #ffdcbc; }
+
+/* ── Dark: Divide colors ── */
+.dark .divide-outline-variant > * + * { border-color: #46464f; }
+
+/* ── Dark: Hover backgrounds ── */
+.dark .hover\:bg-surface-container-low:hover { background-color: #222227; }
+.dark .hover\:bg-surface-container-high:hover { background-color: #323036; }
+.dark .hover\:bg-surface-container:hover { background-color: #27262b; }
+.dark .hover\:bg-primary\/5:hover { background-color: rgba(178, 200, 237, 0.05); }
+.dark .hover\:bg-primary\/90:hover { background-color: rgba(178, 200, 237, 0.9); }
+.dark .hover\:bg-primary-container:hover { background-color: #324866; }
+.dark .hover\:bg-primary-fixed\/30:hover { background-color: rgba(50, 72, 102, 0.3); }
+.dark .hover\:bg-error-container:hover { background-color: #93000a; }
+.dark .hover\:bg-error-container\/20:hover { background-color: rgba(147, 0, 10, 0.2); }
+.dark .hover\:bg-error-container\/30:hover { background-color: rgba(147, 0, 10, 0.3); }
+
+/* ── Dark: Hover text ── */
+.dark .hover\:text-error:hover { color: #ffb4ab; }
+.dark .hover\:text-primary:hover { color: #b2c8ed; }
+
+/* ── Dark: Body text on auth page ── */
+.dark body, .dark .bg-surface { background-color: #1c1b1f; }
+
+/* ── Dark: Input backgrounds (auth) ── */
+.dark input, .dark textarea, .dark select {
+    background-color: #222227;
+    color: #e5e1e6;
+    border-color: #46464f;
+}
+
+/* ── Dark: Table ── */
+.dark .divide-y > * + * { border-color: #46464f; }
