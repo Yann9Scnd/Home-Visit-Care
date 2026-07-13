@@ -13,9 +13,9 @@ Aplikasi ini dikembangkan sebagai proyek **Ujian Akhir Semester (UAS) Pemrograma
 | No | Nama | NIM | Peran |
 |----|------|-----|-------|
 | 1 | Muhammad Mardiansyah | 241030044 | Project Manager, Backend Developer & Frontend Developer (Laravel API, Auth, Monitoring, PHP Native, Integrasi API) |
-| 2 | Dewi Nafiatul Khusnaini | 24102041 | UI/UX Designer, Frontend Developer & Pembuat Laporan (Dashboard View, Monitoring View, CSS Design System) |
-| 3 | Muhamad Septiyan | 24102036 | Backend Developer (CRUD Pasien, Jadwal, Petugas, Seeder, Database) |
-| 4 | Almyra Febriana Feriza | 24102054 | UI/UX Designer, Frontend Developer & Pembuat Laporan (Tampilan Panel Admin, Petugas, Dark Mode) |
+| 2 | Dewi Nafiatul Khusnaini | 24102031 | UI/UX Designer, Software Tester & Pembuat Laporan |
+| 3 | Muhamad Septiyan | 24102035 | System Analyst, dan membantu laporan |
+| 4 | Almyra Febriana Feriza | 24102054 | Software Tester, Frontend Developer & Pembuat Laporan (Tampilan Panel Admin, Petugas, Dark Mode) |
 
 ---
 
@@ -239,7 +239,7 @@ Frontend akan berjalan di `http://localhost:8080`
 
 ## AI Usage Log
 
-Selama pengembangan proyek ini, tim menggunakan bantuan **AI (Antigravity AI)** untuk mempercepat proses pengembangan pada area berikut:
+Selama pengembangan proyek ini, tim menggunakan bantuan **AI (Antigravity AI), CHATGPT** untuk mempercepat proses pengembangan pada area berikut:
 
 | Area | Penggunaan AI | Diverifikasi Oleh |
 |------|---------------|-------------------|
@@ -260,7 +260,6 @@ Selama pengembangan proyek ini, tim menggunakan bantuan **AI (Antigravity AI)** 
 ### Muhammad Mardiansyah — 241030044 (Project Manager, Backend & Frontend Developer)
 - **Project Manager:** Memimpin perencanaan, pembagian tugas, dan koordinasi tim
 - Inisialisasi proyek Laravel dan konfigurasi awal
-- Desain arsitektur database (ERD dan migrasi)
 - Implementasi sistem autentikasi (login, logout, role middleware, Sanctum)
 - Pengembangan modul Monitoring (CRUD + tindak lanjut)
 - Pengembangan modul Konsultasi online
@@ -270,24 +269,19 @@ Selama pengembangan proyek ini, tim menggunakan bantuan **AI (Antigravity AI)** 
 - Perbaikan bug server (.htaccess, env, migrasi, routing)
 - Konfigurasi `config.php` dan manajemen base URL Frontend
 
-### Dewi Nafiatul Khusnaini — 24102041 (UI/UX Designer, Frontend Developer & Pembuat Laporan)
+### Dewi Nafiatul Khusnaini — 24102031 (UI/UX Designer, Software Tester & Pembuat Laporan)
+- Desain antarmuka panel admin dan petugas
 - Desain sistem visual (design token, warna, tipografi Material Design 3)
-- Implementasi CSS custom (`simonik.css`) termasuk dark mode
-- Blade view admin: Dashboard, Pasien, Monitoring, Jadwal, Dokter
-- Blade view petugas: Dashboard, Riwayat, Profil, Tindak Lanjut
-- Komponen sidebar, navbar, dan layout responsif
+- Membantu desain arsitektur database
+- Melakukan testing pada website
 - **Pembuat Laporan Proyek** (Dokumen Spesifikasi, Laporan UAS)
 
-### Muhamad Septiyan — 24102036 (Backend Developer)
-- CRUD Pasien (model, controller, validasi)
-- CRUD Jadwal Kunjungan
-- CRUD Petugas dan manajemen akun
-- Database seeder (data awal admin, petugas, pasien dummy)
-- Implementasi API endpoint dengan Laravel Sanctum
-- Perbaikan logika kode pasien otomatis dan validasi duplikasi
+### Muhamad Septiyan — 24102035 (Backend Developer)
+- **Pembuat Laporan Proyek** (Dokumen Spesifikasi, Laporan UAS)
+- Membantu Backend dalam pengkodean
+- Membantu Desain arsitektur database (ERD dan migrasi)
 
 ### Almyra Febriana Feriza — 24102054 (UI/UX Designer, Frontend Developer & Pembuat Laporan)
-- Desain antarmuka panel admin dan petugas
 - Blade view: Laporan, Log Aktivitas, Konsultasi, Peta Pasien
 - Implementasi peta pasien interaktif (Leaflet.js)
 - Implementasi grafik statistik (Chart.js)
